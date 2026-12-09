@@ -1,0 +1,54 @@
+@use "variables" as v;
+
+footer.layout-container{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: clamp(24px, 4vw, 64px);
+  color: rgb(155, 155, 155);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.footer-copyright{
+  margin: 0;
+  font-size: 14px;
+}
+
+.footer-links{
+  display: flex;
+  gap: 32px;
+}
+
+.footer-links a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 1s ease;
+}
+
+.email:hover{
+  color: rgb(225, 225, 225);
+}
+
+.linkedin:hover{
+  color: rgb(225, 225, 225);
+}
+
+.github:hover{
+  color: rgb(225, 225, 225);
+}
+
+.email,
+.linkedin,
+.github{
+  font-size: 14px;
+}
+
+@media (max-width: 725px) {
+  .email,
+  .linkedin,
+  .github,
+  .footer-copyright {
+    font-size: 10px;
+  }
+}

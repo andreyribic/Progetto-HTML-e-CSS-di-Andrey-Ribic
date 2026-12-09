@@ -1,0 +1,1828 @@
+@use "variables" as v;
+
+body:has(.meditactive-page) {
+  background-color: v.$color-background;
+  color: v.$color-text;
+  font-family: "Manrope", helvetica;
+}
+
+.meditactive-page {
+  overflow: clip;
+  background-color: v.$color-background;
+}
+
+.meditactive-hero {
+  padding: clamp(46px, 12.4vw, 140px) 0;
+  background-color: v.$color-background;
+  color: v.$color-text;
+}
+
+.hero-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.meditactive-hero-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.meditactive-hero-image {
+  width: 424px;
+  height: 424px;
+  flex-shrink: 0;
+  object-fit: cover;
+  align-self: flex-end;
+  border-radius: 50%;
+}
+
+.meditactive-hero h1 {
+  font-size: 56px;
+  font-weight: 500;
+  margin-bottom: 28px;
+}
+
+.meditactive-text {
+  max-width: 430px;
+}
+
+.meditactive-text,
+.meditactive-tools-text,
+.meditactive-role-text {
+  font-size: 14px;
+}
+
+.meditactive-sub-title {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.meditactive-title-text,
+.meditactive-tools,
+.meditactive-role {
+  font-size: 22.652px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.meditactive-hero-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 91px;
+  margin-bottom: 28px;
+  margin-top: 28px;
+}
+
+.meditactive-hero-scroll {
+  font-size: 22.652px;
+  font-weight: 400;
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 0.5s ease;
+
+  &:hover {
+    opacity: 0.65;
+  }
+
+  &:focus-visible {
+    opacity: 0.65;
+    outline: 2px solid white;
+    outline-offset: 4px;
+  }
+}
+
+body.page-meditactive.is-light .navbar .navbar-brand:focus-visible,
+body.page-meditactive.is-light .navbar .navbar-nav .nav-link:focus-visible {
+  outline: 2px solid v.$meditactive-text;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+body.page-meditactive .carousel-control-prev:focus-visible,
+body.page-meditactive .carousel-control-next:focus-visible {
+  outline: none;
+  box-shadow: none;
+  opacity: 1;
+}
+
+/* Piccolo contorno centrato attorno alla freccia */
+body.page-meditactive .carousel-control-prev:focus-visible::after,
+body.page-meditactive .carousel-control-next:focus-visible::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  border: 2px solid v.$meditactive-text;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+@keyframes meditactive-page-colors {
+  15% {
+    background-color: v.$color-background;
+    color: v.$color-text;
+  }
+
+  20%,
+  100% {
+    background-color: v.$meditactive-background;
+    color: v.$meditactive-text;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  body.page-meditactive,
+  body.page-meditactive .meditactive-page,
+  body.page-meditactive .meditactive-hero,
+  body.page-meditactive .meditactive-hero-scroll,
+  body.page-meditactive .navbar,
+  body.page-meditactive .navbar-brand {
+    animation-name: meditactive-page-colors;
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+body.page-meditactive .navbar-nav .nav-link,
+body.page-meditactive .footer-links a {
+  color: rgb(155, 155, 155);
+  transition: color 1s ease;
+  text-decoration: none;
+}
+
+body.page-meditactive .navbar-nav .nav-link:hover,
+body.page-meditactive .navbar-nav .nav-link:focus-visible,
+body.page-meditactive .footer-links a:hover,
+body.page-meditactive .footer-links a:focus-visible {
+  color: rgb(225, 225, 225);
+}
+
+body.page-meditactive.is-light .navbar-nav .nav-link,
+body.page-meditactive.is-light .footer-links a {
+  color: v.$meditactive-text;
+}
+
+body.page-meditactive.is-light .navbar-nav .nav-link:hover,
+body.page-meditactive.is-light .navbar-nav .nav-link:focus-visible,
+body.page-meditactive.is-light .footer-links a:hover,
+body.page-meditactive.is-light .footer-links a:focus-visible {
+  color: rgb(0, 0, 0);
+}
+
+/* Index */
+
+body.page-meditactive footer.layout-container {
+  color: inherit;
+  background-color: inherit;
+  padding-top: 48px;
+}
+
+body.page-meditactive .footer-copyright {
+  color: v.$meditactive-text;
+}
+
+.meditactive-index {
+  padding: clamp(32px, 5vw, 72px) 0;
+}
+
+.meditactive-index-title {
+  font-size: 22.652px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: inherit;
+}
+
+.meditactive-index-inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  text-align: left;
+}
+
+.meditactive-index-group {
+  border-top: 1px solid currentColor;
+  padding-top: 14px;
+
+  h2 {
+    font-size: 18.662px;
+    font-weight: 600;
+    margin-bottom: 8px;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.meditactive-index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: inline-block;
+    padding: 2px 0;
+    font-size: 14px;
+    font-weight: 400;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* Introduction */
+
+.meditactive-introduction {
+  margin-bottom: 12px;
+  scroll-margin-top: 96px; /* Vedere se tenerlo o no */
+}
+
+.generic-text-meditactive {
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.generic-text-meditactive-two {
+  font-size: 14px;
+  margin-bottom: 0px;
+}
+
+h3 {
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.introduction-title {
+  font-size: 22.652px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.meditactive-section-label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 22.652px;
+}
+
+.meditactive-introduction-heading {
+  width: 450px;
+}
+
+.meditactive-introduction-copy {
+  width: 450px;
+}
+
+.meditactive-introduction-image {
+  width: 450px;
+  height: auto;
+  object-fit: contain;
+}
+
+.meditactive-introduction-block {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+#carouselExampleDark .carousel-item > :not(.carousel-control-prev):not(.carousel-control-next) {
+  width: min(100% - 64px, 1000px);
+  margin-inline: auto;
+}
+
+#carouselLogoDesign .carousel-item > :not(.carousel-control-prev):not(.carousel-control-next) {
+  width: min(100% - 64px, 1000px);
+  margin-inline: auto;
+}
+
+#carouselGraphicDesign .carousel-item > :not(.carousel-control-prev):not(.carousel-control-next) {
+  width: min(100% - 64px, 1000px);
+  margin-inline: auto;
+}
+
+#carouselExampleDark .carousel-item {
+  min-height: 720px;
+}
+
+#carouselExampleDark .carousel-indicators {
+  bottom: 48px;
+}
+
+#carouselLogoDesign .carousel-indicators {
+  bottom: 48px;
+}
+
+#carouselLogoDesign .carousel-item {
+  min-height: 480px;
+}
+
+#carouselGraphicDesign .carousel-item {
+  min-height: 500px;
+}
+
+#carouselGraphicDesign .carousel-indicators {
+  bottom: 48px;
+}
+
+/* Tablet (sistemare freccie laterali) */
+
+@media (min-width: 980px) and (max-width: 1023px) {
+  .meditactive-hero-content {
+    gap: 32px;
+    align-items: center;
+  }
+
+  .meditactive-hero-image {
+    width: clamp(240px, 34vw, 340px);
+    height: clamp(240px, 34vw, 340px);
+    align-self: center;
+  }
+  
+  body.page-meditactive .meditactive-index {
+    padding-bottom: calc(clamp(32px, 5vw, 72px) + 48px);
+  }
+
+  .meditactive-text {
+    max-width: 320px;
+  }
+
+  .meditactive-hero-meta {
+    gap: 48px;
+  }
+
+  .meditactive-hero h1 {
+    font-size: 40px;
+  }
+
+  .meditactive-title-text,
+  .meditactive-tools,
+  .meditactive-role,
+  .introduction-title,
+  .meditactive-index-title {
+    font-size: 16.18px;
+  }
+
+  .meditactive-index-group h2 {
+    font-size: 13.33px;
+  }
+
+  .meditactive-text,
+  .meditactive-tools-text,
+  .meditactive-role-text,
+  .meditactive-sub-title,
+  .generic-text-meditactive,
+  .meditactive-section-label,
+  .meditactive-index-list a {
+    font-size: 10px;
+  }
+
+  .meditactive-hero-scroll {
+    font-size: 16.18px;
+  }
+
+  .meditactive-introduction-block {
+    gap: 32px;
+  }
+
+  #carouselExampleDark .carousel-indicators {
+    bottom: 80px;
+  }
+
+  #carouselLogoDesign .carousel-indicators {
+    bottom: 60px;
+  }
+
+  #carouselGraphicDesign .carousel-indicators {
+    bottom: -50px;
+  }
+
+  .meditactive-introduction-heading {
+    width: 100%;
+  }
+
+  .meditactive-introduction-copy {
+    width: 45%;
+    flex: 0 0 45%;
+  }
+
+  .meditactive-introduction-image {
+    width: 50%;
+    flex: 0 0 50%;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 0px;
+  }
+
+  #carouselExampleDark {
+    height: 750px;
+  }
+
+  #carouselGraphicDesign {
+    height: 400px;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 30px;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 979px) {
+  .meditactive-hero-content {
+    gap: 32px;
+    align-items: center;
+  }
+
+  .meditactive-hero-image {
+    width: clamp(240px, 34vw, 340px);
+    height: clamp(240px, 34vw, 340px);
+    align-self: center;
+  }
+  
+  body.page-meditactive .meditactive-index {
+    padding-bottom: calc(clamp(32px, 5vw, 72px) + 48px);
+  }
+
+  .meditactive-text {
+    max-width: 320px;
+  }
+
+  .meditactive-hero-meta {
+    gap: 48px;
+  }
+
+  .meditactive-hero h1 {
+    font-size: 40px;
+  }
+
+  .meditactive-title-text,
+  .meditactive-tools,
+  .meditactive-role,
+  .introduction-title,
+  .meditactive-index-title {
+    font-size: 16.18px;
+  }
+
+  .meditactive-index-group h2 {
+    font-size: 13.33px;
+  }
+
+  .meditactive-text,
+  .meditactive-tools-text,
+  .meditactive-role-text,
+  .meditactive-sub-title,
+  .generic-text-meditactive,
+  .meditactive-section-label,
+  .meditactive-index-list a {
+    font-size: 10px;
+  }
+
+  .meditactive-hero-scroll {
+    font-size: 16.18px;
+  }
+
+  .meditactive-introduction-block {
+    gap: 32px;
+  }
+
+  #carouselExampleDark .carousel-indicators {
+    bottom: 100px;
+  }
+
+  #carouselLogoDesign .carousel-indicators {
+    bottom: 60px;
+  }
+
+  #carouselGraphicDesign .carousel-indicators {
+    bottom: -40px;
+  }
+
+  .meditactive-introduction-heading {
+    width: 100%;
+  }
+
+  .meditactive-introduction-copy {
+    width: 45%;
+    flex: 0 0 45%;
+  }
+
+  .meditactive-introduction-image {
+    width: 50%;
+    flex: 0 0 50%;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 0px;
+  }
+
+  #carouselExampleDark {
+    height: 750px;
+  }
+
+  #carouselGraphicDesign {
+    height: 400px;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 20px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 959px) {
+  .meditactive-hero-content {
+    gap: 32px;
+    align-items: center;
+  }
+
+  .meditactive-hero-image {
+    width: clamp(240px, 34vw, 340px);
+    height: clamp(240px, 34vw, 340px);
+    align-self: center;
+  }
+  
+  body.page-meditactive .meditactive-index {
+    padding-bottom: calc(clamp(32px, 5vw, 72px) + 48px);
+  }
+
+  .meditactive-text {
+    max-width: 320px;
+  }
+
+  .meditactive-hero-meta {
+    gap: 48px;
+  }
+
+  .meditactive-hero h1 {
+    font-size: 40px;
+  }
+
+  .meditactive-title-text,
+  .meditactive-tools,
+  .meditactive-role,
+  .introduction-title,
+  .meditactive-index-title {
+    font-size: 16.18px;
+  }
+
+  .meditactive-index-group h2 {
+    font-size: 13.33px;
+  }
+
+  .meditactive-text,
+  .meditactive-tools-text,
+  .meditactive-role-text,
+  .meditactive-sub-title,
+  .generic-text-meditactive,
+  .meditactive-section-label,
+  .meditactive-index-list a {
+    font-size: 10px;
+  }
+
+  .meditactive-hero-scroll {
+    font-size: 16.18px;
+  }
+
+  .meditactive-introduction-block {
+    gap: 32px;
+  }
+
+  #carouselExampleDark .carousel-indicators {
+    bottom: 140px;
+  }
+
+  #carouselLogoDesign .carousel-indicators {
+    bottom: 90px;
+  }
+
+  #carouselGraphicDesign .carousel-indicators {
+    bottom: -20px;
+  }
+
+  .meditactive-introduction-heading {
+    width: 100%;
+  }
+
+  .meditactive-introduction-copy {
+    width: 45%;
+    flex: 0 0 45%;
+  }
+
+  .meditactive-introduction-image {
+    width: 50%;
+    flex: 0 0 50%;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 0px;
+  }
+
+  #carouselExampleDark {
+    height: 750px;
+  }
+
+  #carouselGraphicDesign {
+    height: 400px;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 20px;
+  }
+}
+
+@media (min-width: 860px) and (max-width: 899px) {
+  .meditactive-hero-content {
+    gap: 32px;
+    align-items: center;
+  }
+
+  .meditactive-hero-image {
+    width: clamp(240px, 34vw, 340px);
+    height: clamp(240px, 34vw, 340px);
+    align-self: center;
+  }
+  
+  body.page-meditactive .meditactive-index {
+    padding-bottom: calc(clamp(32px, 5vw, 72px) + 48px);
+  }
+
+  .meditactive-text {
+    max-width: 320px;
+  }
+
+  .meditactive-hero-meta {
+    gap: 48px;
+  }
+
+  .meditactive-hero h1 {
+    font-size: 40px;
+  }
+
+  .meditactive-title-text,
+  .meditactive-tools,
+  .meditactive-role,
+  .introduction-title,
+  .meditactive-index-title {
+    font-size: 16.18px;
+  }
+
+  .meditactive-index-group h2 {
+    font-size: 13.33px;
+  }
+
+  .meditactive-text,
+  .meditactive-tools-text,
+  .meditactive-role-text,
+  .meditactive-sub-title,
+  .generic-text-meditactive,
+  .meditactive-section-label,
+  .meditactive-index-list a {
+    font-size: 10px;
+  }
+
+  .meditactive-hero-scroll {
+    font-size: 16.18px;
+  }
+
+  .meditactive-introduction-block {
+    gap: 32px;
+  }
+
+  #carouselExampleDark .carousel-indicators {
+    bottom: 160px;
+  }
+
+  #carouselLogoDesign .carousel-indicators {
+    bottom: 90px;
+  }
+
+  #carouselGraphicDesign .carousel-indicators {
+    bottom: -10px;
+  }
+
+  .meditactive-introduction-heading {
+    width: 100%;
+  }
+
+  .meditactive-introduction-copy {
+    width: 45%;
+    flex: 0 0 45%;
+  }
+
+  .meditactive-introduction-image {
+    width: 50%;
+    flex: 0 0 50%;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 0px;
+  }
+
+  #carouselExampleDark {
+    height: 750px;
+  }
+
+  #carouselGraphicDesign {
+    height: 400px;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 20px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 859px) {
+  .meditactive-hero-content {
+    gap: 32px;
+    align-items: center;
+  }
+
+  .meditactive-hero-image {
+    width: clamp(240px, 34vw, 340px);
+    height: clamp(240px, 34vw, 340px);
+    align-self: center;
+  }
+  
+  body.page-meditactive .meditactive-index {
+    padding-bottom: calc(clamp(32px, 5vw, 72px) + 48px);
+  }
+
+  .meditactive-text {
+    max-width: 320px;
+  }
+
+  .meditactive-hero-meta {
+    gap: 48px;
+  }
+
+  .meditactive-hero h1 {
+    font-size: 40px;
+  }
+
+  .meditactive-title-text,
+  .meditactive-tools,
+  .meditactive-role,
+  .introduction-title,
+  .meditactive-index-title {
+    font-size: 16.18px;
+  }
+
+  .meditactive-index-group h2 {
+    font-size: 13.33px;
+  }
+
+  .meditactive-text,
+  .meditactive-tools-text,
+  .meditactive-role-text,
+  .meditactive-sub-title,
+  .generic-text-meditactive,
+  .meditactive-section-label,
+  .meditactive-index-list a {
+    font-size: 10px;
+  }
+
+  .meditactive-hero-scroll {
+    font-size: 16.18px;
+  }
+
+  .meditactive-introduction-block {
+    gap: 32px;
+  }
+
+  #carouselExampleDark .carousel-indicators {
+    bottom: 180px;
+  }
+
+  #carouselLogoDesign .carousel-indicators {
+    bottom: 130px;
+  }
+
+  #carouselGraphicDesign .carousel-indicators {
+    bottom: 20px;
+  }
+
+  .meditactive-introduction-heading {
+    width: 100%;
+  }
+
+  .meditactive-introduction-copy {
+    width: 45%;
+    flex: 0 0 45%;
+  }
+
+  .meditactive-introduction-image {
+    width: 50%;
+    flex: 0 0 50%;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 0px;
+  }
+
+  #carouselExampleDark {
+    height: 750px;
+  }
+
+  #carouselGraphicDesign {
+    height: 400px;
+  }
+}
+
+@media (min-width: 670px) and (max-width: 767px) {
+  .meditactive-hero-content {
+    gap: 32px;
+    align-items: center;
+  }
+
+  .meditactive-hero-image {
+    width: clamp(240px, 34vw, 340px);
+    height: clamp(240px, 34vw, 340px);
+    align-self: center;
+  }
+  
+  body.page-meditactive .meditactive-index {
+    padding-bottom: calc(clamp(32px, 5vw, 72px) + 48px);
+  }
+
+  .meditactive-text {
+    max-width: 320px;
+  }
+
+  .meditactive-hero-meta {
+    gap: 48px;
+  }
+
+  .meditactive-hero h1 {
+    font-size: 40px;
+  }
+
+  .meditactive-title-text,
+  .meditactive-tools,
+  .meditactive-role,
+  .introduction-title,
+  .meditactive-index-title {
+    font-size: 16.18px;
+  }
+
+  .meditactive-index-group h2 {
+    font-size: 13.33px;
+  }
+
+  .meditactive-text,
+  .meditactive-tools-text,
+  .meditactive-role-text,
+  .meditactive-sub-title,
+  .generic-text-meditactive,
+  .meditactive-section-label,
+  .meditactive-index-list a {
+    font-size: 10px;
+  }
+
+  .meditactive-hero-scroll {
+    font-size: 16.18px;
+  }
+
+  .meditactive-introduction-block {
+    gap: 32px;
+  }
+
+  #carouselExampleDark .carousel-indicators {
+    bottom: 220px;
+  }
+
+  #carouselLogoDesign .carousel-indicators {
+    bottom: 160px;
+  }
+
+  #carouselGraphicDesign .carousel-indicators {
+    bottom: 50px;
+  }
+
+  .meditactive-introduction-heading {
+    width: 100%;
+  }
+
+  .meditactive-introduction-copy {
+    width: 45%;
+    flex: 0 0 45%;
+  }
+
+  .meditactive-introduction-image {
+    width: 50%;
+    flex: 0 0 50%;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 0px;
+  }
+
+  #carouselExampleDark {
+    height: 750px;
+  }
+
+  #carouselGraphicDesign {
+    height: 400px;
+  }
+
+  #meditactive-introduction,
+  #meditactive-logo-design {
+    margin-bottom: -100px;
+  }
+}
+
+/* Mobile */
+
+@media (min-width: 640px) and (max-width: 669px) {
+  .meditactive-hero-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .meditactive-hero-image {
+    width: min(70vw, 300px);
+    height: min(70vw, 300px);
+    align-self: center;
+  }
+
+  .meditactive-hero h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .meditactive-hero-meta {
+    gap: 40px;
+    margin: 20px 0;
+  }
+
+  body.page-meditactive .meditactive-index {
+    padding-bottom: calc(clamp(32px, 5vw, 72px) + 32px);
+  }
+
+  .meditactive-title-text,
+  .meditactive-tools,
+  .meditactive-role,
+  .introduction-title,
+  .meditactive-index-title {
+    font-size: 12.944px;
+  }
+
+  .meditactive-index-group h2 {
+    font-size: 10.664px;
+  }
+
+  .meditactive-text,
+  .meditactive-tools-text,
+  .meditactive-role-text,
+  .meditactive-sub-title,
+  .generic-text-meditactive,
+  .meditactive-section-label,
+  #carouselGraphicDesign .generic-text-meditactive,
+  #carouselGraphicDesign .generic-text-meditactive-two,
+  .meditactive-index-list a {
+    font-size: 8px;
+  }
+
+  .meditactive-hero-scroll {
+    font-size: 12.944px;
+  }
+
+  #carouselExampleDark .carousel-item:first-child,
+  .meditactive-introduction-copy h3 {
+    margin-bottom: 0;
+  }
+
+  #carouselExampleDark .carousel-item:first-child,
+  .meditactive-introduction-copy p {
+    margin-bottom: 6px;
+  }
+
+  .meditactive-introduction-block {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .meditactive-introduction-heading,
+  .meditactive-introduction-copy,
+  .meditactive-introduction-image {
+    width: 100%;
+  }
+
+  #carouselExampleDark .carousel-item:first-child
+  .meditactive-introduction-image {
+    width: 90%;
+  }
+
+  .meditactive-index-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  #carouselExampleDark .carousel-indicators {
+    bottom: -190px;
+  }
+
+  #carouselLogoDesign .carousel-indicators {
+    bottom: -80px;
+  }
+
+  #carouselGraphicDesign .carousel-indicators {
+    bottom: -170px;
+  }
+
+  #meditactive-introduction {
+    margin-bottom: 260px;
+  }
+
+  #meditactive-logo-design {
+    margin-bottom: 120px;
+  }
+
+  #carouselExampleDark .carousel-item > .meditactive-introduction-container,
+  #carouselLogoDesign .carousel-item > .meditactive-introduction-container,
+  #carouselGraphicDesign .carousel-item > .meditactive-introduction-container {
+    width: calc(100% - 32px) !important;
+    margin-inline: auto;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 150px;
+  }
+
+  #carouselExampleDark {
+    height: 760px;
+  }
+
+  #carouselLogoDesign {
+    height: 480px;
+  }
+
+  #carouselGraphicDesign {
+    height: 430px;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 639px) {
+  .meditactive-hero-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .meditactive-hero-image {
+    width: min(70vw, 300px);
+    height: min(70vw, 300px);
+    align-self: center;
+  }
+
+  .meditactive-hero h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .meditactive-hero-meta {
+    gap: 40px;
+    margin: 20px 0;
+  }
+
+  body.page-meditactive .meditactive-index {
+    padding-bottom: calc(clamp(32px, 5vw, 72px) + 32px);
+  }
+
+  .meditactive-title-text,
+  .meditactive-tools,
+  .meditactive-role,
+  .introduction-title,
+  .meditactive-index-title {
+    font-size: 12.944px;
+  }
+
+  .meditactive-index-group h2 {
+    font-size: 10.664px;
+  }
+
+  .meditactive-text,
+  .meditactive-tools-text,
+  .meditactive-role-text,
+  .meditactive-sub-title,
+  .generic-text-meditactive,
+  .meditactive-section-label,
+  #carouselGraphicDesign .generic-text-meditactive,
+  #carouselGraphicDesign .generic-text-meditactive-two,
+  .meditactive-index-list a {
+    font-size: 8px;
+  }
+
+  .meditactive-hero-scroll {
+    font-size: 12.944px;
+  }
+
+  #carouselExampleDark .carousel-item:first-child,
+  .meditactive-introduction-copy h3 {
+    margin-bottom: 0;
+  }
+
+  #carouselExampleDark .carousel-item:first-child,
+  .meditactive-introduction-copy p {
+    margin-bottom: 6px;
+  }
+
+  .meditactive-introduction-block {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .meditactive-introduction-heading,
+  .meditactive-introduction-copy,
+  .meditactive-introduction-image {
+    width: 100%;
+  }
+
+  #carouselExampleDark .carousel-item:first-child
+  .meditactive-introduction-image {
+    width: 90%;
+  }
+
+  .meditactive-index-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  #carouselExampleDark .carousel-indicators {
+    bottom: -160px;
+  }
+
+  #carouselLogoDesign .carousel-indicators {
+    bottom: -60px;
+  }
+
+  #carouselGraphicDesign .carousel-indicators {
+    bottom: -140px;
+  }
+
+  #meditactive-introduction {
+    margin-bottom: 180px;
+  }
+
+  #meditactive-logo-design {
+    margin-bottom: 120px;
+  }
+
+  #carouselExampleDark .carousel-item > .meditactive-introduction-container,
+  #carouselLogoDesign .carousel-item > .meditactive-introduction-container,
+  #carouselGraphicDesign .carousel-item > .meditactive-introduction-container {
+    width: calc(100% - 32px) !important;
+    margin-inline: auto;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 120px;
+  }
+
+  #carouselExampleDark {
+    height: 760px;
+  }
+
+  #carouselGraphicDesign {
+    height: 430px;
+  }
+}
+
+@media (min-width: 570px) and (max-width: 599px) {
+  .meditactive-hero-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .meditactive-hero-image {
+    width: min(70vw, 300px);
+    height: min(70vw, 300px);
+    align-self: center;
+  }
+
+  .meditactive-hero h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .meditactive-hero-meta {
+    gap: 40px;
+    margin: 20px 0;
+  }
+
+  body.page-meditactive .meditactive-index {
+    padding-bottom: calc(clamp(32px, 5vw, 72px) + 32px);
+  }
+
+  .meditactive-title-text,
+  .meditactive-tools,
+  .meditactive-role,
+  .introduction-title,
+  .meditactive-index-title {
+    font-size: 12.944px;
+  }
+
+  .meditactive-index-group h2 {
+    font-size: 10.664px;
+  }
+
+  .meditactive-text,
+  .meditactive-tools-text,
+  .meditactive-role-text,
+  .meditactive-sub-title,
+  .generic-text-meditactive,
+  .meditactive-section-label,
+  #carouselGraphicDesign .generic-text-meditactive,
+  #carouselGraphicDesign .generic-text-meditactive-two,
+  .meditactive-index-list a {
+    font-size: 8px;
+  }
+
+  .meditactive-hero-scroll {
+    font-size: 12.944px;
+  }
+
+  #carouselExampleDark .carousel-item:first-child,
+  .meditactive-introduction-copy h3 {
+    margin-bottom: 0;
+  }
+
+  #carouselExampleDark .carousel-item:first-child,
+  .meditactive-introduction-copy p {
+    margin-bottom: 6px;
+  }
+
+  .meditactive-introduction-block {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .meditactive-introduction-heading,
+  .meditactive-introduction-copy,
+  .meditactive-introduction-image {
+    width: 100%;
+  }
+
+  #carouselExampleDark .carousel-item:first-child
+  .meditactive-introduction-image {
+    width: 90%;
+  }
+
+  .meditactive-index-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  #carouselExampleDark .carousel-indicators {
+    bottom: -110px;
+  }
+
+  #carouselLogoDesign .carousel-indicators {
+    bottom: -30px;
+  }
+
+  #carouselGraphicDesign .carousel-indicators {
+    bottom: -100px;
+  }
+
+  #meditactive-introduction {
+    margin-bottom: 150px;
+  }
+
+  #meditactive-logo-design {
+    margin-bottom: 120px;
+  }
+
+  #carouselExampleDark .carousel-item > .meditactive-introduction-container,
+  #carouselLogoDesign .carousel-item > .meditactive-introduction-container,
+  #carouselGraphicDesign .carousel-item > .meditactive-introduction-container {
+    width: calc(100% - 32px) !important;
+    margin-inline: auto;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 50px;
+  }
+
+  #carouselExampleDark {
+    height: 760px;
+  }
+
+  #carouselGraphicDesign {
+    height: 430px;
+  }
+}
+
+@media (min-width: 540px) and (max-width: 569px) {
+  .meditactive-hero-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .meditactive-hero-image {
+    width: min(70vw, 300px);
+    height: min(70vw, 300px);
+    align-self: center;
+  }
+
+  .meditactive-hero h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .meditactive-hero-meta {
+    gap: 40px;
+    margin: 20px 0;
+  }
+
+  body.page-meditactive .meditactive-index {
+    padding-bottom: calc(clamp(32px, 5vw, 72px) + 32px);
+  }
+
+  .meditactive-title-text,
+  .meditactive-tools,
+  .meditactive-role,
+  .introduction-title,
+  .meditactive-index-title {
+    font-size: 12.944px;
+  }
+
+  .meditactive-index-group h2 {
+    font-size: 10.664px;
+  }
+
+  .meditactive-text,
+  .meditactive-tools-text,
+  .meditactive-role-text,
+  .meditactive-sub-title,
+  .generic-text-meditactive,
+  .meditactive-section-label,
+  #carouselGraphicDesign .generic-text-meditactive,
+  #carouselGraphicDesign .generic-text-meditactive-two,
+  .meditactive-index-list a {
+    font-size: 8px;
+  }
+
+  .meditactive-hero-scroll {
+    font-size: 12.944px;
+  }
+
+  #carouselExampleDark .carousel-item:first-child,
+  .meditactive-introduction-copy h3 {
+    margin-bottom: 0;
+  }
+
+  #carouselExampleDark .carousel-item:first-child,
+  .meditactive-introduction-copy p {
+    margin-bottom: 6px;
+  }
+
+  .meditactive-introduction-block {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .meditactive-introduction-heading,
+  .meditactive-introduction-copy,
+  .meditactive-introduction-image {
+    width: 100%;
+  }
+
+  #carouselExampleDark .carousel-item:first-child
+  .meditactive-introduction-image {
+    width: 90%;
+  }
+
+  .meditactive-index-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  #carouselExampleDark .carousel-indicators {
+    bottom: -40px;
+  }
+
+  #carouselLogoDesign .carousel-indicators {
+    bottom: -30px;
+  }
+
+  #carouselGraphicDesign .carousel-indicators {
+    bottom: -100px;
+  }
+
+  #meditactive-introduction,
+  #meditactive-logo-design {
+    margin-bottom: 120px;
+  }
+
+  #carouselExampleDark .carousel-item > .meditactive-introduction-container,
+  #carouselLogoDesign .carousel-item > .meditactive-introduction-container,
+  #carouselGraphicDesign .carousel-item > .meditactive-introduction-container {
+    width: calc(100% - 32px) !important;
+    margin-inline: auto;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 80px;
+  }
+
+  #carouselExampleDark {
+    height: 830px;
+  }
+
+  #carouselGraphicDesign {
+    height: 430px;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 539px) {
+  .meditactive-hero-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .meditactive-hero-image {
+    width: min(70vw, 300px);
+    height: min(70vw, 300px);
+    align-self: center;
+  }
+
+  .meditactive-hero h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .meditactive-hero-meta {
+    gap: 40px;
+    margin: 20px 0;
+  }
+
+  body.page-meditactive .meditactive-index {
+    padding-bottom: calc(clamp(32px, 5vw, 72px) + 32px);
+  }
+
+  .meditactive-title-text,
+  .meditactive-tools,
+  .meditactive-role,
+  .introduction-title,
+  .meditactive-index-title {
+    font-size: 12.944px;
+  }
+
+  .meditactive-index-group h2 {
+    font-size: 10.664px;
+  }
+
+  .meditactive-text,
+  .meditactive-tools-text,
+  .meditactive-role-text,
+  .meditactive-sub-title,
+  .generic-text-meditactive,
+  .meditactive-section-label,
+  #carouselGraphicDesign .generic-text-meditactive,
+  #carouselGraphicDesign .generic-text-meditactive-two,
+  .meditactive-index-list a {
+    font-size: 8px;
+  }
+
+  .meditactive-hero-scroll {
+    font-size: 12.944px;
+  }
+
+  #carouselExampleDark .carousel-item:first-child,
+  .meditactive-introduction-copy h3 {
+    margin-bottom: 0;
+  }
+
+  #carouselExampleDark .carousel-item:first-child,
+  .meditactive-introduction-copy p {
+    margin-bottom: 6px;
+  }
+
+  .meditactive-introduction-block {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .meditactive-introduction-heading,
+  .meditactive-introduction-copy,
+  .meditactive-introduction-image {
+    width: 100%;
+  }
+
+  #carouselExampleDark .carousel-item:first-child
+  .meditactive-introduction-image {
+    width: 90%;
+  }
+
+  .meditactive-index-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  #carouselExampleDark .carousel-indicators {
+    bottom: -70px;
+  }
+
+  #carouselLogoDesign .carousel-indicators {
+    bottom: 0px;
+  }
+
+  #carouselGraphicDesign .carousel-indicators {
+    bottom: -70px;
+  }
+
+  #meditactive-introduction,
+  #meditactive-logo-design {
+    margin-bottom: 100px;
+  }
+
+  #carouselExampleDark .carousel-item > .meditactive-introduction-container,
+  #carouselLogoDesign .carousel-item > .meditactive-introduction-container,
+  #carouselGraphicDesign .carousel-item > .meditactive-introduction-container {
+    width: calc(100% - 32px) !important;
+    margin-inline: auto;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 50px;
+  }
+
+  #carouselExampleDark {
+    height: 750px;
+  }
+
+  #carouselGraphicDesign {
+    height: 430px;
+  }
+}
+
+@media (min-width: 410px) and (max-width: 479px) {
+  .meditactive-hero-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .meditactive-hero-image {
+    width: min(70vw, 300px);
+    height: min(70vw, 300px);
+    align-self: center;
+  }
+
+  .meditactive-hero h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .meditactive-hero-meta {
+    gap: 40px;
+    margin: 20px 0;
+  }
+
+  body.page-meditactive .meditactive-index {
+    padding-bottom: calc(clamp(32px, 5vw, 72px) + 32px);
+  }
+
+  .meditactive-title-text,
+  .meditactive-tools,
+  .meditactive-role,
+  .introduction-title,
+  .meditactive-index-title {
+    font-size: 12.944px;
+  }
+
+  .meditactive-index-group h2 {
+    font-size: 10.664px;
+  }
+
+  .meditactive-text,
+  .meditactive-tools-text,
+  .meditactive-role-text,
+  .meditactive-sub-title,
+  .generic-text-meditactive,
+  .meditactive-section-label,
+  #carouselGraphicDesign .generic-text-meditactive,
+  #carouselGraphicDesign .generic-text-meditactive-two,
+  .meditactive-index-list a {
+    font-size: 8px;
+  }
+
+  .meditactive-hero-scroll {
+    font-size: 12.944px;
+  }
+
+  #carouselExampleDark .carousel-item:first-child,
+  .meditactive-introduction-copy h3 {
+    margin-bottom: 0;
+  }
+
+  #carouselExampleDark .carousel-item:first-child,
+  .meditactive-introduction-copy p {
+    margin-bottom: 6px;
+  }
+
+  .meditactive-introduction-block {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .meditactive-introduction-heading,
+  .meditactive-introduction-copy,
+  .meditactive-introduction-image {
+    width: 100%;
+  }
+
+  #carouselExampleDark .carousel-item:first-child
+  .meditactive-introduction-image {
+    width: 90%;
+  }
+
+  .meditactive-index-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  #carouselExampleDark .carousel-indicators {
+    bottom: -10px;
+  }
+
+  #carouselLogoDesign .carousel-indicators {
+    bottom: 40px;
+  }
+
+  #carouselGraphicDesign .carousel-indicators {
+    bottom: -20px;
+  }
+
+  #carouselExampleDark .carousel-item > .meditactive-introduction-container,
+  #carouselLogoDesign .carousel-item > .meditactive-introduction-container,
+  #carouselGraphicDesign .carousel-item > .meditactive-introduction-container {
+    width: calc(100% - 32px) !important;
+    margin-inline: auto;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 0px;
+  }
+
+  #carouselExampleDark {
+    height: 750px;
+  }
+
+  #carouselGraphicDesign {
+    height: 430px;
+  }
+}
+
+@media (max-width: 409px) {
+  .meditactive-hero-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .meditactive-hero-image {
+    width: min(70vw, 300px);
+    height: min(70vw, 300px);
+    align-self: center;
+  }
+
+  .meditactive-hero h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .meditactive-hero-meta {
+    gap: 40px;
+    margin: 20px 0;
+  }
+
+  body.page-meditactive .meditactive-index {
+    padding-bottom: calc(clamp(32px, 5vw, 72px) + 32px);
+  }
+
+  .meditactive-title-text,
+  .meditactive-tools,
+  .meditactive-role,
+  .introduction-title,
+  .meditactive-index-title {
+    font-size: 12.944px;
+  }
+
+  .meditactive-index-group h2 {
+    font-size: 10.664px;
+  }
+
+  .meditactive-text,
+  .meditactive-tools-text,
+  .meditactive-role-text,
+  .meditactive-sub-title,
+  .generic-text-meditactive,
+  .meditactive-section-label,
+  #carouselGraphicDesign .generic-text-meditactive,
+  #carouselGraphicDesign .generic-text-meditactive-two,
+  .meditactive-index-list a {
+    font-size: 8px;
+  }
+
+  .meditactive-hero-scroll {
+    font-size: 12.944px;
+  }
+
+  #carouselExampleDark .carousel-item:first-child,
+  .meditactive-introduction-copy h3 {
+    margin-bottom: 0;
+  }
+
+  #carouselExampleDark .carousel-item:first-child,
+  .meditactive-introduction-copy p {
+    margin-bottom: 6px;
+  }
+
+  .meditactive-introduction-block {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .meditactive-introduction-heading,
+  .meditactive-introduction-copy,
+  .meditactive-introduction-image {
+    width: 100%;
+  }
+
+  #carouselExampleDark .carousel-item:first-child
+  .meditactive-introduction-image {
+    width: 90%;
+  }
+
+  .meditactive-index-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  #carouselExampleDark .carousel-indicators {
+    bottom: 30px;
+  }
+
+  #carouselLogoDesign .carousel-indicators {
+    bottom: 70px;
+  }
+
+  #carouselGraphicDesign .carousel-indicators {
+    bottom: 0px;
+  }
+
+  #carouselExampleDark .carousel-item > .meditactive-introduction-container,
+  #carouselLogoDesign .carousel-item > .meditactive-introduction-container,
+  #carouselGraphicDesign .carousel-item > .meditactive-introduction-container {
+    width: calc(100% - 32px) !important;
+    margin-inline: auto;
+  }
+
+  #meditactive-graphic-design {
+    padding-bottom: 0px;
+  }
+
+  #carouselExampleDark {
+    height: 750px;
+  }
+
+  #carouselGraphicDesign {
+    height: 430px;
+  }
+}
+
+/* Frecce visibili come impostazione generale */
+body.page-meditactive .carousel-control-prev,
+body.page-meditactive .carousel-control-next {
+  display: flex;
+}
+
+/* Frecce nascoste sotto i 1280px */
+@media (max-width: 1279px) {
+  body.page-meditactive .carousel-control-prev,
+  body.page-meditactive .carousel-control-next {
+    display: none;
+  }
+}

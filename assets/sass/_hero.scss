@@ -1,0 +1,132 @@
+@use "variables" as v;
+
+.hero {
+  padding-block: clamp(46px, 12.4vw, 140px) clamp(46px, 14.2vw, 160px);
+  position: relative;
+}
+
+.hero h1 {
+  font-family: "Libre Caslon Display", Garamond;
+  font-size: clamp(22.652px, 7vw, 79px);
+  font-weight: 400;
+}
+
+.hero-text-one,
+.hero-text-two,
+.hero-text-three,
+.first-hero-keyword,
+.second-hero-keyword {
+  transition: color 0.3s ease;
+}
+
+.first-hero-keyword {
+color:  rgb(251, 191, 36);
+cursor: pointer;
+}
+
+.second-hero-keyword {
+color: rgb(165, 243, 252);
+cursor: pointer;
+}
+
+.hero h1:has(.first-hero-keyword:hover) .hero-text-one {
+color: rgb(155, 155, 155);
+}
+
+.hero h1:has(.first-hero-keyword:hover) .hero-text-two {
+color: rgb(155, 155, 155);
+}
+
+.hero h1:has(.first-hero-keyword:hover) .hero-text-three {
+color: rgb(155, 155, 155);
+}
+
+.hero h1:has(.first-hero-keyword:hover) .second-hero-keyword {
+color: rgb(155, 155, 155);
+}
+
+.hero h1:has(.second-hero-keyword:hover) .hero-text-one {
+color: rgb(155, 155, 155);
+}
+
+.hero h1:has(.second-hero-keyword:hover) .hero-text-two {
+color: rgb(155, 155, 155);
+}
+
+.hero h1:has(.second-hero-keyword:hover) .hero-text-three {
+color: rgb(155, 155, 155);
+}
+
+.hero h1:has(.second-hero-keyword:hover) .first-hero-keyword {
+color: rgb(155, 155, 155);
+}
+
+.hero-details {
+  display: grid;
+  margin-top: clamp(12px, 2vw, 24px);
+}
+
+.first-hero-detail,
+.second-hero-detail {
+  grid-area: 1 / 1;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  width: min(100%, 300px);
+  justify-self: start;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.first-hero-details-icon {
+  font-size: clamp(18.662px, 2vw, 22.652px);
+  margin-right: 5px;
+  margin-bottom: 2px;
+}
+
+.second-hero-details-icon {
+  font-size: clamp(18.662px, 2vw, 22.652px);
+  margin-right: 5px;
+  margin-bottom: 2px;
+}
+
+.hero-detail-text {
+  margin: 0;
+  font-size: 14px;
+}
+
+.first-hero-detail,
+.first-hero-details-icon {
+  color: rgb(251, 191, 36);
+}
+
+.second-hero-detail,
+.second-hero-details-icon {
+  color: rgb(165, 243, 252);
+}
+
+.hero:has(.first-hero-keyword:hover) .first-hero-detail {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero:has(.second-hero-keyword:hover) .second-hero-detail {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (max-width: 725px) {
+  .hero-detail-text,
+  .second-hero-details-icon,
+  .first-hero-details-icon {
+    font-size: 10.664px;
+  }
+
+  .hero-detail-icon {
+    padding-top: 2px;
+  }
+}

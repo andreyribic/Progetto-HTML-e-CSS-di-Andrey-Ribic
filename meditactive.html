@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>
+      My Portfolio - MeditActive
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&display=swap"
+      rel="stylesheet"
+    >
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Libre+Caslon+Display&display=swap"
+      rel="stylesheet"
+    >
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/img/Logo-Andrey-Ribic-Cerchio.png">
+  </head>
+
+  <body class="page-meditactive">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+    </script>
+    
+    <script>
+      // Inizializzazione dei caroselli Bootstrap e interazioni
+      document.addEventListener("DOMContentLoaded", () => {
+        const carousels = ["carouselExampleDark", "carouselLogoDesign", "carouselGraphicDesign"];
+        carousels.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && window.bootstrap) {
+            bootstrap.Carousel.getOrCreateInstance(el, { interval: false, ride: false });
+          }
+        });
+
+      carousels.forEach((id) => {
+        const el = document.getElementById(id);
+
+        if (el && window.bootstrap) {
+          bootstrap.Carousel.getOrCreateInstance(el, {
+          interval: false,
+          ride: false,
+          touch: true
+          });
+        }
+      });
+
+      // Transizione colori e logo al 17.5% di scroll
+      const logo = document.querySelector(".navbar-logo");
+      const logoOriginale = logo?.getAttribute("src");
+      const logoAlternativo = "assets/img/Logo Andrey Ribic Versione MeditActive.png";
+
+      const onScroll = () => {
+        const maxScroll =
+          document.documentElement.scrollHeight - window.innerHeight;
+
+        const isLight =
+          maxScroll > 0 && window.scrollY / maxScroll >= 0.175;
+
+        document.body.classList.toggle("is-light", isLight);
+
+        if (logo && logoOriginale) {
+          const nuovoLogo = isLight ? logoAlternativo : logoOriginale;
+
+          if (logo.getAttribute("src") !== nuovoLogo) {
+            logo.setAttribute("src", nuovoLogo);
+          }
+        }
+      };
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+        // Click sulle voci dell'indice: scroll e cambio slide
+        document.querySelectorAll(".meditactive-index a[data-carousel-target]").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            const carouselId = link.getAttribute("data-carousel-target");
+            const slideIndex = parseInt(link.getAttribute("data-slide-to"), 10);
+            if (carouselId && !isNaN(slideIndex)) {
+              const carouselEl = document.getElementById(carouselId);
+              if (carouselEl && window.bootstrap) {
+                const instance = bootstrap.Carousel.getOrCreateInstance(carouselEl);
+                instance.to(slideIndex);
+              }
+            }
+          });
+        });
+      });
+    </script>
+
+    <header class="layout-container sticky-top">
+      <nav class="navbar navbar-expand" aria-label="Main navigation">
+        <a class="navbar-brand" href="index.html" aria-label="Andrey Ribic, home">
+          <img class="navbar-logo" src="assets/img/Logotipo-Andrey-Ribic-Trasparente.png">
+        </a>
+
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="index.html">
+            Home
+          </a>
+
+          <a class="nav-link" href="curriculum.html">
+            Curriculum
+          </a>
+
+          <a class="nav-link" href="contact.html">
+            Contact
+          </a>
+        </div>
+      </nav>
+    </header>
+    <main class="meditactive-page">
+
+  <!-- Hero -->
+
+      <section class="meditactive-hero">
+        <div class="layout-container meditactive-hero-content">
+          
+          <div class="hero-container">
+            <h1>MeditActive</h1>
+
+            <div class="meditactive-hero-summary">
+              <div class="meditactive-hero-description">
+                <h2 class="meditactive-title-text">Summary</h2>
+
+                <h3 class="meditactive-sub-title">Mission</h3>
+
+                <p class="meditactive-text">
+                  The mission is to translate MeditActive’s core values of balance,
+                  harmony, mindfulness, and well-being into a simple, natural, and
+                  contemporary visual identity that makes the brand recognisable
+                  and accessible.
+                </p>
+              </div>
+
+              <dl class="meditactive-hero-meta">
+                <div>
+                  <dt class="meditactive-role">Role</dt>
+                  <dd class="meditactive-role-text">Graphic Designer</dd>
+                </div>
+
+                <div>
+                  <dt class="meditactive-tools">Tools</dt>
+                  <dd class="meditactive-tools-text">Adobe Suite</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="meditactive-link">
+              <a class="meditactive-hero-scroll" href="#meditactive-introduction">
+                Scroll to explore
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+
+          <img class="meditactive-hero-image" src="assets/img/logo-meditactive-hero.png" alt="Logo MeditActive">
+
+        </div>
+      </section>
+
+      <!-- Index -->
+      <nav class="meditactive-index layout-container" aria-label="Project Index">
+        <h2 class="meditactive-index-title">Index</h2>
+        <div class="meditactive-index-inner">
+          <!-- 01. Introduction -->
+          <div class="meditactive-index-group">
+            <h2><a href="#meditactive-introduction">Introduction</a></h2>
+            <ul class="meditactive-index-list">
+              <li>
+                <a href="#meditactive-introduction" data-carousel-target="carouselExampleDark" data-slide-to="0">
+                  Project Identity and Vision
+                </a>
+              </li>
+              <li>
+                <a href="#meditactive-introduction" data-carousel-target="carouselExampleDark" data-slide-to="1">
+                  How the App Works
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 02. Logo Design -->
+          <div class="meditactive-index-group">
+            <h2><a href="#meditactive-logo-design">Logo Design</a></h2>
+            <ul class="meditactive-index-list">
+              <li><a href="#meditactive-logo-design" data-carousel-target="carouselLogoDesign" data-slide-to="0">Concept and Logo</a></li>
+              <li><a href="#meditactive-logo-design" data-carousel-target="carouselLogoDesign" data-slide-to="1">Configuration</a></li>
+              <li><a href="#meditactive-logo-design" data-carousel-target="carouselLogoDesign" data-slide-to="2">Construction</a></li>
+              <li><a href="#meditactive-logo-design" data-carousel-target="carouselLogoDesign" data-slide-to="3">Spacing and Structure</a></li>
+              <li><a href="#meditactive-logo-design" data-carousel-target="carouselLogoDesign" data-slide-to="4">Resizing</a></li>
+              <li><a href="#meditactive-logo-design" data-carousel-target="carouselLogoDesign" data-slide-to="5">Black and White</a></li>
+              <li><a href="#meditactive-logo-design" data-carousel-target="carouselLogoDesign" data-slide-to="6">Color Palette</a></li>
+              <li><a href="#meditactive-logo-design" data-carousel-target="carouselLogoDesign" data-slide-to="7">Logo Usage Across Color Palettes</a></li>
+              <li><a href="#meditactive-logo-design" data-carousel-target="carouselLogoDesign" data-slide-to="8">Typography</a></li>
+              <li><a href="#meditactive-logo-design" data-carousel-target="carouselLogoDesign" data-slide-to="9">Icons</a></li>
+            </ul>
+          </div>
+
+          <!-- 03. Graphic Design -->
+          <div class="meditactive-index-group">
+            <h2><a href="#meditactive-graphic-design">Graphic Design</a></h2>
+            <ul class="meditactive-index-list">
+              <li><a href="#meditactive-graphic-design" data-carousel-target="carouselGraphicDesign" data-slide-to="0">YouTube</a></li>
+              <li><a href="#meditactive-graphic-design" data-carousel-target="carouselGraphicDesign" data-slide-to="1">Facebook</a></li>
+              <li><a href="#meditactive-graphic-design" data-carousel-target="carouselGraphicDesign" data-slide-to="2">Facebook Post</a></li>
+              <li><a href="#meditactive-graphic-design" data-carousel-target="carouselGraphicDesign" data-slide-to="3">Instagram Post</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+
+  <!-- Introduction -->
+
+      <section class="meditactive-introduction" id="meditactive-introduction" aria-labelledby="introduction-title">
+        <div id="carouselExampleDark" class="carousel carousel-dark slide" data-bs-interval="false"  >
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Project Identity and Vision">
+            </button>
+
+            <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="1" aria-label="How the App Works">
+            </button>
+          </div>
+
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="meditactive-introduction-container">
+                <div class="meditactive-introduction-heading">
+                  <h1 class="meditactive-section-label">
+                    INTRODUCTION
+                  </h1>
+
+                  <h2 class="introduction-title">
+                    Project Identity and Vision
+                  </h2>
+                </div>
+
+                <article class="meditactive-introduction-block">
+                  <div class="meditactive-introduction-copy">
+                    <h3 class="generic-text-meditactive">Where the Idea Comes From</h3>
+
+                    <p class="generic-text-meditactive">
+                      In today’s society, self-awareness is often overlooked in favor of
+                      productivity. The world moves at a fast pace,
+                      leaving little room for introspection and mental well-being.
+                      MeditActive was created with the goal of helping people rediscover
+                      their inner balance, refocus on themselves, and integrate practices
+                      such as meditation into their daily lives.
+                    </p>
+
+                    <h3 class="generic-text-meditactive">
+                      Vision
+                    </h3>
+
+                    <p class="generic-text-meditactive">
+                      To support people in achieving their goals by helping them live in
+                      harmony with themselves.
+                    </p>
+
+                    <h3 class="generic-text-meditactive">
+                      Mission
+                    </h3>
+
+                    <p class="generic-text-meditactive">
+                      To guide users on a daily meditation journey, fostering personal 
+                      growth and supporting mental well-being.
+                    </p>
+
+                    <h3 class="generic-text-meditactive">
+                      Who We Are
+                    </h3>
+
+                    <p class="generic-text-meditactive">
+                      The first co-founder has been practicing meditation for 20 years and
+                      teaching it for 17. Together with the co-founder, a Project Manager
+                      with 16 years of experience, he created this app to make meditation
+                      more accessible.
+                      The team consists of 15 professionals working remotely from different
+                      cities across Italy.
+                    </p>
+
+                  </div>
+
+                  <img src="assets/img/Immagine 1 introduzione.jpg" class="meditactive-introduction-image" alt="Double-exposure photographic composition on the theme of introspection">
+                </article>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="meditactive-introduction-container">
+                <div class="meditactive-introduction-heading">
+                  <p class="meditactive-section-label">
+                    INTRODUCTION
+                  </p>
+
+                  <h2 class="introduction-title">
+                    How the App Works
+                  </h2>
+                </div>
+
+                <article class="meditactive-introduction-block">
+                  <div class="meditactive-introduction-copy">
+                    <h3 class="generic-text-meditactive">
+                      How It Works
+                    </h3>
+
+                    <p class="generic-text-meditactive">
+                      The app is designed to combine the benefits of meditation with personal growth tools,
+                      helping users achieve short, medium, and long-term goals.
+                    </p>
+
+                    <p class="generic-text-meditactive">
+                      By entering their habits and preferences, users can select a series of goals to achieve
+                      and choose a specific time frame, including daily, monthly, and yearly goals.
+                    </p>
+
+                    <p class="generic-text-meditactive">
+                      Completing goals allows users to earn virtual coins, which can be used to plant trees or
+                      contribute to fundraising campaigns supporting projects with a social and environmental impact.
+                    </p>
+
+                    <p class="generic-text-meditactive">
+                      The platform’s servers are powered exclusively by renewable energy,
+                      ensuring a sustainable approach to technology as well.
+                    </p>
+                  </div>
+
+                  <img src="assets/img/Immagine 2 introduzione.jpg" class="meditactive-introduction-image" alt="Double-exposure photographic composition on wellness and meditation">
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </section>
+
+  <!-- Logo Design -->
+
+      <section class="meditactive-introduction" id="meditactive-logo-design" aria-labelledby="logo-design">
+        <div id="carouselLogoDesign" class="carousel carousel-dark slide" data-bs-interval="false"  >
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselLogoDesign" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Concept and logo">
+            </button>
+
+            <button type="button" data-bs-target="#carouselLogoDesign" data-bs-slide-to="1" aria-label="Configuration">
+            </button>
+
+            <button type="button" data-bs-target="#carouselLogoDesign" data-bs-slide-to="2" aria-label="Construction">
+            </button>
+
+            <button type="button" data-bs-target="#carouselLogoDesign" data-bs-slide-to="3" aria-label="Spacing and Structure">
+            </button>
+
+            <button type="button" data-bs-target="#carouselLogoDesign" data-bs-slide-to="4" aria-label="Resizing">
+            </button>
+
+            <button type="button" data-bs-target="#carouselLogoDesign" data-bs-slide-to="5" aria-label="Black and White">
+            </button>
+
+            <button type="button" data-bs-target="#carouselLogoDesign" data-bs-slide-to="6" aria-label="Color Palette">
+            </button>
+
+            <button type="button" data-bs-target="#carouselLogoDesign" data-bs-slide-to="7" aria-label="Logo Usage Across Color Palettes">
+            </button>
+
+            <button type="button" data-bs-target="#carouselLogoDesign" data-bs-slide-to="8" aria-label="Typography">
+            </button>
+
+            <button type="button" data-bs-target="#carouselLogoDesign" data-bs-slide-to="9" aria-label="Icons">
+            </button>
+          </div>
+
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="meditactive-introduction-container">
+                <div class="meditactive-introduction-heading">
+                  <h1 class="meditactive-section-label">
+                    LOGO DESIGN
+                  </h1>
+
+                  <h2 class="introduction-title">
+                    Concept and logo
+                  </h2>
+                </div>
+
+                <article class="meditactive-introduction-block">
+                  <div class="meditactive-introduction-copy">
+
+                    <p class="generic-text-meditactive">
+                      During the initial logo design phase, I conducted extensive research 
+                      and developed several sketches, which led me to explore a concept inspired 
+                      by the “two yin-yang fish.” The final design offers a modern, Zen-inspired 
+                      interpretation, conveying a sense of harmony and balance.
+                    </p>
+
+                  </div>
+
+                  <img src="assets/img/sette.jpg" class="meditactive-introduction-image" alt="Double-exposure photographic composition on the theme of introspection">
+                </article>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="meditactive-introduction-container">
+                <div class="meditactive-introduction-heading">
+                  <p class="meditactive-section-label">
+                    LOGO DESIGN
+                  </p>
+
+                  <h2 class="introduction-title">
+                    Configuration
+                  </h2>
+                </div>
+
+                <article class="meditactive-introduction-block">
+                  <div class="meditactive-introduction-copy">
+
+                    <p class="generic-text-meditactive">
+                      The logo was designed in two versions, vertical and horizontal, 
+                      to ensure maximum versatility and adapt to different layout requirements.
+                    </p>
+
+                  </div>
+
+                  <img src="assets/img/Otto.jpg" class="meditactive-introduction-image" alt="Double-exposure photographic composition on wellness and meditation">
+                </article>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="meditactive-introduction-container">
+                <div class="meditactive-introduction-heading">
+                  <p class="meditactive-section-label">
+                    LOGO DESIGN
+                  </p>
+
+                  <h2 class="introduction-title">
+                    Construction
+                  </h2>
+                </div>
+
+                <article class="meditactive-introduction-block">
+                  <div class="meditactive-introduction-copy">
+
+                    <p class="generic-text-meditactive">
+                      Geometric shapes and lines form the foundation of the logo,
+                      ensuring simplicity and optimal legibility, even at the smallest sizes.
+                    </p>
+
+                  </div>
+
+                  <img src="assets/img/Nove.jpg" class="meditactive-introduction-image" alt="Double-exposure photographic composition on wellness and meditation">
+                </article>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="meditactive-introduction-container">
+                <div class="meditactive-introduction-heading">
+                  <p class="meditactive-section-label">
+                    LOGO DESIGN
+                  </p>
+
+                  <h2 class="introduction-title">
+                    Spacing and Structure
+                  </h2>
+                </div>
+
+                <article class="meditactive-introduction-block">
+                  <div class="meditactive-introduction-copy">
+
+                    <p class="generic-text-meditactive">
+                      To ensure visibility and preserve the logo’s visual integrity, 
+                      a clear space is maintained around the logo, equal to the distance between 
+                      the abstract symbol and the logotype in the vertical version.
+                    </p>
+
+                  </div>
+
+                  <img src="assets/img/Dieci.jpg" class="meditactive-introduction-image" alt="Double-exposure photographic composition on wellness and meditation">
+                </article>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="meditactive-introduction-container">
+                <div class="meditactive-introduction-heading">
+                  <p class="meditactive-section-label">
+                    LOGO DESIGN
+                  </p>
+
+                  <h2 class="introduction-title">
+                    Resizing
+                  </h2>
+                </div>
+
+                <article class="meditactive-introduction-block">
+                  <div class="meditactive-introduction-copy">
+
+                    <p class="generic-text-meditactive">
+                      The logo adapts seamlessly to different scales, from large to small formats, 
+                      maintaining clarity and recognizability in any visual context. 
+                      Its solid geometric structure and golden ratio-based proportions 
+                      ensure that every element remains well-defined, preserving visual 
+                      balance in both larger and smaller versions.
+                      This modular approach maintains aesthetic consistency across all applications, 
+                      from printed materials to compact digital spaces.
+                    </p>
+
+                  </div>
+
+                  <img src="assets/img/Undici.jpg" class="meditactive-introduction-image" alt="Double-exposure photographic composition on wellness and meditation">
+                </article>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="meditactive-introduction-container">
+                <div class="meditactive-introduction-heading">
+                  <p class="meditactive-section-label">
+                    LOGO DESIGN
+                  </p>
+
+                  <h2 class="introduction-title">
+                    Black and White
+                  </h2>
+                </div>
+
+                <article class="meditactive-introduction-block">
+                  <div class="meditactive-introduction-copy">
+
+                    <p class="generic-text-meditactive">
+                      The monochromatic version of the logo maintains clarity and 
+                      recognizability through high contrast and simple geometric shapes, 
+                      ensuring effectiveness even in the absence of color. 
+                      This test confirms the versatility of the design, 
+                      ensuring visual consistency across all contexts.
+                    </p>
+
+                  </div>
+
+                  <img src="assets/img/Dodici.jpg" class="meditactive-introduction-image" alt="Double-exposure photographic composition on wellness and meditation">
+                </article>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="meditactive-introduction-container">
+                <div class="meditactive-introduction-heading">
+                  <p class="meditactive-section-label">
+                    LOGO DESIGN
+                  </p>
+
+                  <h2 class="introduction-title">
+                    Color Palette
+                  </h2>
+                </div>
+
+                <article class="meditactive-introduction-block">
+                  <div class="meditactive-introduction-copy">
+
+                    <p class="generic-text-meditactive">
+                      The logo is defined by three colors, shown in the first column: 
+                      sage green, slate blue, and warm ivory. The combination of these 
+                      tones evokes a connection with nature, while the following 
+                      palettes showcase complementary variations.
+                    </p>
+
+                  </div>
+
+                  <img src="assets/img/Tredici.jpg" class="meditactive-introduction-image" alt="Double-exposure photographic composition on wellness and meditation">
+                </article>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="meditactive-introduction-container">
+                <div class="meditactive-introduction-heading">
+                  <p class="meditactive-section-label">
+                    LOGO DESIGN
+                  </p>
+
+                  <h2 class="introduction-title">
+                    Logo Usage Across Color Palettes
+                  </h2>
+                </div>
+
+                <article class="meditactive-introduction-block">
+                  <div class="meditactive-introduction-copy">
+
+                    <p class="generic-text-meditactive">
+                      The logo palette consists of one primary color scheme (top left) and 
+                      five chromatic variations, ensuring brand consistency and visual flexibility.
+                      The standard palette, composed of sage green, slate blue, and warm ivory, 
+                      evokes natural harmony and sophistication.
+                      The warm variations intensify earthy tones for a rich, organic feel, 
+                      while the cool variations emphasize green and blue hues for a fresh, contemporary look.
+                      This modular approach ensures adaptability across both print and digital media, 
+                      while consistently maintaining the brand’s color balance.
+                    </p>
+
+                  </div>
+
+                  <img src="assets/img/Quattordici.jpg" class="meditactive-introduction-image" alt="Double-exposure photographic composition on wellness and meditation">
+                </article>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="meditactive-introduction-container">
+                <div class="meditactive-introduction-heading">
+                  <p class="meditactive-section-label">
+                    LOGO DESIGN
+                  </p>
+
+                  <h2 class="introduction-title">
+                    Typography
+                  </h2>
+                </div>
+
+                <article class="meditactive-introduction-block">
+                  <div class="meditactive-introduction-copy">
+
+                    <p class="generic-text-meditactive">
+                      The chosen typeface is Manrope, an open-source sans-serif 
+                      font with a modern geometric design. 
+                      Its functionality and stylistic balance make it 
+                      a perfect fit for the brand’s visual identity.
+                      Manrope combines semi-condensed proportions with rounded details, 
+                      ensuring optimal legibility across all applications. 
+                      The four selected weights allow for a clear visual hierarchy while 
+                      maintaining geometric consistency across all typographic elements.
+                    </p>
+
+                  </div>
+
+                  <img src="assets/img/Quindici.jpg" class="meditactive-introduction-image" alt="Double-exposure photographic composition on wellness and meditation">
+                </article>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="meditactive-introduction-container">
+                <div class="meditactive-introduction-heading">
+                  <p class="meditactive-section-label">
+                    LOGO DESIGN
+                  </p>
+
+                  <h2 class="introduction-title">
+                    Icons
+                  </h2>
+                </div>
+
+                <article class="meditactive-introduction-block">
+                  <div class="meditactive-introduction-copy">
+
+                    <p class="generic-text-meditactive">
+                      The icon set uses minimalist geometric shapes to ensure immediate recognition and legibility, 
+                      even at small sizes. Colors consistent with the brand identity (sage green, slate blue, and warm ivory) 
+                      reinforce the visual identity through a unified color language.
+                      This modular approach, based on simplicity and contrast, ensures flexibility across all applications 
+                      while maintaining clarity of communication and reflecting the brand’s values of harmony and balance.
+                    </p>
+
+                  </div>
+
+                  <img src="assets/img/Sedici.jpg" class="meditactive-introduction-image" alt="Double-exposure photographic composition on wellness and meditation">
+                </article>
+              </div>
+            </div>
+
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselLogoDesign" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselLogoDesign" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </section>
+
+  <!-- Graphic Design -->
+
+      <section class="meditactive-introduction" id="meditactive-graphic-design" aria-labelledby="meditactive-graphic-design">
+        <div id="carouselGraphicDesign" class="carousel carousel-dark slide" data-bs-interval="false"  >
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselGraphicDesign" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Project Identity and Vision">
+            </button>
+
+            <button type="button" data-bs-target="#carouselGraphicDesign" data-bs-slide-to="1" aria-label="Facebook">
+            </button>
+
+            <button type="button" data-bs-target="#carouselGraphicDesign" data-bs-slide-to="2" aria-label="Facebook">
+            </button>
+
+            <button type="button" data-bs-target="#carouselGraphicDesign" data-bs-slide-to="3" aria-label="Instagram">
+            </button>
+          </div>
+
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="meditactive-introduction-container">
+                <div class="meditactive-introduction-heading">
+                  <h1 class="meditactive-section-label">
+                    GRAPHIC DESIGN
+                  </h1>
+
+                  <h2 class="introduction-title">
+                    YouTube
+                  </h2>
+                </div>
+
+                <article class="meditactive-introduction-block">
+                  <div class="meditactive-introduction-copy">
+
+                    <p class="generic-text-meditactive-two">
+                      <strong>Profile Image Size:</strong> 3000 x 3000 px
+                    </p>
+
+                    <p class="generic-text-meditactive-two">
+                      <strong>Cover Image Size:</strong> 2560 x 1440 px
+                    </p>
+
+                  </div>
+
+                  <img src="assets/img/Computer YouTube.png" class="meditactive-introduction-image" alt="Double-exposure photographic composition on the theme of introspection">
+                </article>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="meditactive-introduction-container">
+                <div class="meditactive-introduction-heading">
+                  <p class="meditactive-section-label">
+                    GRAPHIC DESIGN
+                  </p>
+
+                  <h2 class="introduction-title">
+                    Facebook
+                  </h2>
+                </div>
+
+                <article class="meditactive-introduction-block">
+                  <div class="meditactive-introduction-copy">
+                    
+                    <p class="generic-text-meditactive-two">
+                      <strong>Profile Image Size:</strong> 3000 x 3000 px
+                    </p>
+
+                    <p class="generic-text-meditactive-two">
+                      <strong>Cover Image Size:</strong> 1719 x 656 px
+                    </p>
+
+                  </div>
+
+                  <img src="assets/img/Computer Facebook.png" class="meditactive-introduction-image" alt="Double-exposure photographic composition on wellness and meditation">
+                </article>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="meditactive-introduction-container">
+                <div class="meditactive-introduction-heading">
+                  <p class="meditactive-section-label">
+                    GRAPHIC DESIGN
+                  </p>
+
+                  <h2 class="introduction-title">
+                    Facebook
+                  </h2>
+                </div>
+
+                <article class="meditactive-introduction-block">
+                  <div class="meditactive-introduction-copy">
+
+                    <p class="generic-text-meditactive-two">
+                      · On the left, the post “An App to Stop Time” 
+                        introducing the meditation app.
+                    </p>
+
+                    <p class="generic-text-meditactive-two">
+                      · In the center, the post “We Live in a Hurry”
+                        introducing the company.
+                    </p>
+
+                    <p class="generic-text-meditactive">
+                      · On the right, the post “A Shared Moment of Silence”
+                        inviting users to a free event.
+                    </p>
+
+                    <p class="generic-text-meditactive-two">
+                      <strong>Post Size:</strong> 1080 x 1080 px
+                    </p>
+
+                  </div>
+
+                  <img src="assets/img/Post Facebook.png" class="meditactive-introduction-image" alt="Double-exposure photographic composition on wellness and meditation">
+                </article>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="meditactive-introduction-container">
+                <div class="meditactive-introduction-heading">
+                  <p class="meditactive-section-label">
+                    GRAPHIC DESIGN
+                  </p>
+
+                  <h2 class="introduction-title">
+                    Instagram
+                  </h2>
+                </div>
+
+                <article class="meditactive-introduction-block">
+                  <div class="meditactive-introduction-copy">
+
+                    <p class="generic-text-meditactive-two">
+                      · On the left, the post “An App to Stop Time” 
+                        introducing the meditation app.
+                    </p>
+
+                    <p class="generic-text-meditactive-two">
+                      · In the center, the post “We Live in a Hurry”
+                        introducing the company.
+                    </p>
+
+                    <p class="generic-text-meditactive">
+                      · On the right, the post “A Shared Moment of Silence”
+                        inviting users to a free event.
+                    </p>
+
+                    <p class="generic-text-meditactive-two">
+                      <strong>Post Size:</strong> 1080 x 1080 px
+                    </p>
+
+                  </div>
+
+                  <img src="assets/img/Post Instagram.png" class="meditactive-introduction-image" alt="Double-exposure photographic composition on wellness and meditation">
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselGraphicDesign" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselGraphicDesign" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+  <!-- Footer -->
+    
+    <footer class="layout-container">
+      <p class="footer-copyright">
+        © 2026 Andrey Ribic
+      </p>
+
+      <nav class="footer-links" aria-label="Social links">
+        <a class="email" href="mailto:andreyribic03@gmail.com">
+          Email
+        </a>
+
+        <a class="linkedin" href="https://www.linkedin.com/in/andreyribic/">
+          LinkedIn
+        </a>
+
+        <a class="github" href="https://github.com/andreyribic">
+          GitHub
+        </a>
+      </nav>
+    </footer>
+  </body>
+</html>

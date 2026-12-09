@@ -1,0 +1,316 @@
+@use "variables" as v;
+
+body {
+  background-color: v.$color-background;
+  color: v.$color-text;
+  font-family: v.$font-family-primary;
+  --bs-body-color: v.$color-text;
+  --bs-body-bg: v.$color-background;
+}
+
+.layout-container {
+  width: min(100% - clamp(24px, 8vw, 128px), 1000px);
+  margin-inline: auto;
+}
+
+.background-video{
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.4;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background-video {
+    display: none;
+  }
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+body:has(.first-hero-keyword:hover) .background-video,
+body:has(.second-hero-keyword:hover) .background-video {
+  opacity: 0.02;
+}
+
+body:has(.medit-active:hover) .background-video,
+body:has(.includo:hover) .background-video,
+body:has(.product-design-project-one:hover) .background-video,
+body:has(.product-design-project-two:hover) .background-video {
+  opacity: 0.01;
+}
+
+body:has(.contact-form:hover) .background-video {
+  opacity: 0.1;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  header {
+    opacity: 0;
+    animation: fade-in 1s ease-out 0.20s both;
+  }
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* homepage */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-text-one,
+  .hero-text-two,
+  .hero-text-three,
+  .first-hero-keyword,
+  .second-hero-keyword,
+  .hero-details,
+  .title-product-design,
+  .product-design-project-one,
+  .product-design-project-two,
+  .visual-verbal-design,
+  .medit-active,
+  .includo,
+  footer {
+    opacity: 0;
+    animation: reveal 1s ease-out forwards;
+  }
+
+  header {
+    animation-delay: 0.20s;
+  }
+
+  .hero-text-one {
+    animation-delay: 0.30s;
+  }
+  
+  .first-hero-keyword {
+    animation-delay: 0.40s;
+  }
+
+  .hero-text-two {
+    animation-delay: 0.40s;
+  }
+
+  .second-hero-keyword {
+    animation-delay: 0.50s;
+  }
+
+  .hero-text-three {
+    animation-delay: 0.50s;
+  }
+
+  .hero-details {
+    animation-delay: 0.50s;
+  }
+
+  .title-product-design {
+    animation-delay: 0.60s;
+  }
+
+  .product-design-project-one {
+    animation-delay: 0.70s;
+  }
+  
+  .product-design-project-two {
+    animation-delay: 0.70s;
+  }
+
+  .visual-verbal-design {
+    animation-delay: 0.80s;
+  }
+
+  .medit-active {
+    animation-delay: 0.90s;
+  }
+
+  .includo {
+    animation-delay: 0.90s;
+  }
+
+  footer {
+    animation-delay: 1s;
+  }
+}
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* curriculum */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .curriculum-placeholder,
+    .curriculum-title,
+    .curriculum-role,
+    .about-me,
+    .about-me-text,
+    .curriculum-cv,
+    .curriculum-link,
+    .curriculum-section-title-one,
+    .education-item-one-title,
+    .education-subtitle,
+    .education-text-one,
+    .education-item-two-title,
+    .education-text-two,
+    .curriculum-section-title-two,
+    .skills-category-title,
+    .skills-list-text,
+    footer {
+      opacity: 0;
+      animation: fade-in 1s ease-out 0.20s both;
+  }
+
+  header {
+    animation-delay: 0.20s;
+  }
+
+  .curriculum-placeholder {
+    animation-delay: 0.25s;
+  }
+
+  .curriculum-title {
+    animation-delay: 0.30s;
+  }
+
+  .curriculum-role {
+    animation-delay: 0.35s;
+  }
+
+  .about-me {
+    animation-delay: 0.40s;
+  }
+
+  .about-me-text {
+    animation-delay: 0.45s;
+  }
+
+  .curriculum-cv {
+    animation-delay: 0.50s;
+  }
+  
+  .curriculum-link {
+    animation-delay: 0.45s;
+  }
+
+  .curriculum-section-title-one {
+    animation-delay: 0.55s;
+  }
+
+  .education-item-one-title{
+    animation-delay: 0.60s;
+  }
+
+  .education-subtitle {
+    animation-delay: 0.65s;
+  }
+
+  .education-text-one {
+    animation-delay: 0.70s;
+  }
+
+  .education-item-two-title {
+    animation-delay: 0.75s;
+  }
+
+  .education-text-two {
+    animation-delay: 0.80s;
+  }
+
+  .curriculum-section-title-two {
+    animation-delay: 0.85s;
+  }
+
+  .skills-category-title {
+    animation-delay: 0.90s;
+  }
+
+  .skills-list-text {
+    animation-delay: 0.95s;
+  }
+
+  footer {
+    animation-delay: 1s;
+  }
+}
+
+/* Contact */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .contact-title,
+    .contact-subtitle,
+    .contact-text,
+    .contact-text-two,
+    .contact-text-three,
+    .contact-form,
+    footer {
+      opacity: 0;
+      animation: fade-in 1s ease-out 0.20s both;
+  }
+
+  header {
+    animation-delay: 0.20s;
+  }
+
+  .contact-title {
+    animation-delay: 0.30s;
+  }
+
+  .contact-subtitle {
+    animation-delay: 0.40s;
+  }
+
+  .contact-text {
+    animation-delay: 0.50s;
+  }
+
+  .contact-text-two {
+    animation-delay: 0.60s;
+  }
+
+  .contact-text-three {
+    animation-delay: 0.70s;
+  }
+
+  .contact-form {
+    animation-delay: 0.90s;
+  }
+
+  footer {
+    animation-delay: 1s;
+  }
+}

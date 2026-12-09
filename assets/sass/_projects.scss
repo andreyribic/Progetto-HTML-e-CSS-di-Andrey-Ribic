@@ -1,0 +1,177 @@
+@use "variables" as v;
+
+.projects {
+  padding-bottom: clamp(120px, 15vw, 200px);
+}
+
+.product-design,
+.visual-verbal-design {
+  display: grid;
+  gap: 16px;
+}
+
+.product-design {
+  margin-bottom: clamp(120px, 15vw, 200px);
+}
+
+.product-design h2,
+.visual-verbal-design h2 {
+  margin: 0;
+  font-size: clamp(18.662px, 4vw, 45.304px);
+  font-weight: 400;
+}
+
+.product-design h2 {
+  color: rgb(251, 191, 36);
+}
+
+.visual-verbal-design h2 {
+  color: rgb(165, 243, 252);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.project-preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: v.$color-surface;
+  object-fit: cover;
+  transition: opacity 0.6s ease;
+}
+
+.medit-active,
+.includo {
+  cursor: pointer;
+  position: relative;
+}
+
+.medit-active,
+.includo,
+.medit-active:visited,
+.includo:visited {
+  color: v.$color-text;
+  text-decoration: none;
+}
+
+.project-info {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.project-info h3 {
+  margin: 0;
+  font-size: 10.664px;
+  font-weight: 400;
+}
+
+.projects-grid a:focus-visible {
+  outline: none;
+}
+
+.projects-grid a:focus-visible .project-preview {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (min-width: 726px) and (max-width: 1023px) {
+  .project-info h3 {
+    font-size: 18.662px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-info h3 {
+    font-size: 22.652px;
+  }
+}
+
+.project-info p {
+  margin: 8px 0 0;
+  font-size: 8px;
+}
+
+@media (min-width: 726px) and (max-width: 1023px) {
+  .project-info p {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-info p {
+    font-size: 14px;
+  }
+}
+
+.medit-active:hover .project-info,
+.includo:hover .project-info {
+  opacity: 1;
+  visibility: visible;
+}
+
+.visual-verbal-design:has(.medit-active:hover) .includo .project-preview,
+.visual-verbal-design:has(.includo:hover) .medit-active .project-preview {
+  opacity: 0.2;
+}
+
+.visual-verbal-design:has(.medit-active:hover) h2,
+.visual-verbal-design:has(.includo:hover) h2 {
+  color: rgb(155, 155, 155);
+}
+
+.product-design h2,
+.visual-verbal-design h2 {
+  margin: 0;
+  font-size: 15.996px;
+  font-weight: 400;
+  transition: color 1s ease;
+}
+
+@media (min-width: 726px) and (max-width: 1023px) {
+  .product-design h2,
+  .visual-verbal-design h2 {
+    font-size: 18.662px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .product-design h2,
+  .visual-verbal-design h2 {
+    font-size: clamp(22.652px, 4vw, 45.304px);
+  }
+}
+
+.product-design-project-one,
+.product-design-project-two {
+  position: relative;
+  cursor: pointer;
+}
+
+.product-design-project-one:hover .project-info,
+.product-design-project-two:hover .project-info {
+  opacity: 1;
+  visibility: visible;
+}
+
+.product-design:has(.product-design-project-one:hover)
+  .product-design-project-two
+  .project-preview,
+.product-design:has(.product-design-project-two:hover)
+  .product-design-project-one
+  .project-preview {
+  opacity: 0.2;
+}
+
+.product-design:has(.product-design-project-one:hover) h2,
+.product-design:has(.product-design-project-two:hover) h2 {
+  color: rgb(155, 155, 155);
+}

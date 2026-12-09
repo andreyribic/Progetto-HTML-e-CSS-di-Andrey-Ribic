@@ -1,0 +1,126 @@
+body {
+  background-color: rgb(9, 9, 11);
+  color: rgb(255, 255, 255);
+  font-family: "Inter", helvetica;
+  --bs-body-color: v.$color-text;
+  --bs-body-bg: v.$color-background;
+}
+
+.layout-container {
+  width: min(100% - 32px, 1000px);
+  margin-inline: auto;
+}
+
+.navbar {
+  --bs-navbar-color: rgb(155, 155, 155);
+  --bs-navbar-hover-color: rgb(225, 225, 225);
+  --bs-navbar-active-color: rgb(255, 255, 255);
+  --bs-navbar-brand-color: rgb(255, 255, 255);
+  --bs-navbar-brand-hover-color: rgb(255, 255, 255);
+}
+
+.navbar-nav .nav-link {
+  transition: color 1s ease;
+}
+
+.navbar-nav {
+  gap: 16px;
+  --bs-nav-link-font-size: 14px;
+}
+
+header.sticky-top {
+  background-color: rgb(9, 9, 11);
+  z-index: 1000;
+}
+
+.hero {
+  padding-block: clamp(46px, 12.4vw, 140px) clamp(46px, 14.2vw, 160px);
+  position: relative;
+}
+
+.hero h1 {
+  font-family: "Libre Caslon Display", Garamond;
+  font-size: clamp(22.652px, 7vw, 79px);
+  font-weight: 400;
+}
+
+.hero-text,
+.first-hero-keyword,
+.second-hero-keyword {
+  transition: color 0.3s ease;
+}
+
+.first-hero-keyword {
+  color: rgb(251, 191, 36);
+  cursor: pointer;
+}
+
+.second-hero-keyword {
+  color: rgb(165, 243, 252);
+  cursor: pointer;
+}
+
+.hero h1:has(.first-hero-keyword:hover) .hero-text {
+  color: rgb(155, 155, 155);
+}
+
+.hero h1:has(.first-hero-keyword:hover) .second-hero-keyword {
+  color: rgb(155, 155, 155);
+}
+
+.hero h1:has(.second-hero-keyword:hover) .hero-text {
+  color: rgb(155, 155, 155);
+}
+
+.hero h1:has(.second-hero-keyword:hover) .first-hero-keyword {
+  color: rgb(155, 155, 155);
+}
+
+.hero-details {
+  display: grid;
+  margin-top: clamp(12px, 2vw, 24px);
+}
+
+.first-hero-detail,
+.second-hero-detail {
+  grid-area: 1/1;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: min(100%, 300px);
+  justify-self: start;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.hero-detail-icon {
+  flex: 0 0 auto;
+  padding-top: 2px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.hero-detail-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.first-hero-detail .hero-detail-icon {
+  color: rgb(251, 191, 36);
+}
+
+.second-hero-detail .hero-detail-icon {
+  color: rgb(165, 243, 252);
+}
+
+.hero:has(.first-hero-keyword:hover) .first-hero-detail {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero:has(.second-hero-keyword:hover) .second-hero-detail {
+  opacity: 1;
+  visibility: visible;
+}/*# sourceMappingURL=style.css.map */

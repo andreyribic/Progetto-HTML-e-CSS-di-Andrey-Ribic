@@ -1,0 +1,311 @@
+@use "variables" as v;
+
+.curriculum-placeholder {
+  width: clamp(180px, 30vw, 320px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.curriculum-intro {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+}
+
+.curriculum-intro {
+  margin-top: clamp(46px, 12.4vw, 140px);
+  margin-bottom: clamp(46px, 14.2vw, 160px);
+}
+
+.curriculum-title {
+  font-weight: 600;
+}
+
+.curriculum-role {
+  color: rgb(155, 155, 155);
+  font-weight: 300;
+  font-size: 28px;
+  margin-top: 0;
+}
+
+.curriculum-cv,
+.curriculum-link {
+  font-size: 14px;
+  color: white;
+  font-weight: 600;
+}
+
+.curriculum-about h2 {
+  font-size: 22.652px;
+  font-weight: 600;
+}
+
+.curriculum-about,
+.curriculum-cv-link {
+  font-size: 14px;
+}
+
+.curriculum-title {
+  font-size: 28px;
+  margin: 0;
+}
+
+.curriculum-education{
+  margin-bottom: clamp(46px, 14.2vw, 160px);
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  column-gap: clamp(32px, 6vw, 80px);
+}
+
+.curriculum-section-title-one,
+.curriculum-section-title-two {
+  margin: 0;
+  font-size: 22.652px;
+  font-weight: 600;
+}
+
+.curriculum-section-content {
+  min-width: 0;
+}
+
+.education-item-one {
+  margin-bottom: clamp(40px, 6vw, 80px);
+}
+
+.education-item-one h3,
+.education-item-two h3,
+.education-item p {
+  margin: 0;
+}
+
+.education-item-one h3,
+.education-item-two h3 {
+  font-size: 22.652px;
+  font-weight: 500;
+}
+
+.education-text-one,
+.education-item-two {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.education-subtitle {
+  color: rgb(155, 155, 155);
+  font-size: 22.652px;
+  font-weight: 300;
+}
+
+.education-text-two {
+  margin-bottom: 0;
+}
+
+.curriculum-skills {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  column-gap: clamp(32px, 6vw, 80px);
+  margin-bottom: clamp(46px, 14.2vw, 160px);
+}
+
+.skills-content {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1fr 1fr;
+  column-gap: clamp(24px, 4vw, 64px);
+}
+
+.skills-category h3 {
+  color: rgb(155, 155, 155);
+  font-size: 22.652px;
+  font-weight: 300;
+}
+
+.skills-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills-list li {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+   .curriculum-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-inline: 21px;
+    box-sizing: border-box;
+  }
+
+  .curriculum-placeholder {
+    width: min(100%, 600px);
+    aspect-ratio: 1;
+    border-radius: 10%;
+  }
+
+  .curriculum-about {
+    width: 100%;
+    max-width: 34rem;
+  }
+
+  .curriculum-about h1,
+  .curriculum-role {
+    font-size: 16px;
+  }
+
+  .curriculum-about h2 {
+    font-size: 12.944px;
+  }
+
+  .curriculum-about {
+    font-size: 8px;
+  }
+
+  .curriculum-cv,
+  .curriculum-link {
+    font-size: 8px;
+    margin-bottom: 0;
+  }
+
+  .curriculum-education {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-inline: 21px;
+    box-sizing: border-box;
+  }
+
+  .curriculum-cv {
+    display: block;
+  }
+
+  .curriculum-link {
+    font-size: inherit;
+  }
+
+  .curriculum-section-title-one,
+  .curriculum-section-title-two {
+    align-self: flex-start;
+    margin: 0 0 28px;
+    font-size: 12.944px;
+    font-weight: 600;
+  }
+
+  .education-item-one h3 {
+    font-size: 10.664px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .education-item-two h3 {
+    font-size: 10.664px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .education-text-one,
+  .education-text-two {
+    font-size: 8px;
+    font-weight: 400;
+  }
+
+  .education-subtitle {
+    color: rgb(155, 155, 155);
+    font-size: 10.664px;
+    font-weight: 300;
+  }
+
+  .curriculum-skills {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-inline: 21px;
+    box-sizing: border-box;
+  }
+
+  .skills-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16.18px;
+    row-gap: 21px;
+    width: 100%;
+  }
+
+  .skills-category h3 {
+    margin: 0 0 8px;
+    font-size: 10.664px;
+    font-weight: 300;
+  }
+
+  .skills-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skills-list li {
+    font-size: 8px;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .curriculum-about h1,
+  .curriculum-role {
+    font-size: 20px;
+  }
+
+  .curriculum-about h2 {
+    font-size: 16.18px;
+  }
+
+  .curriculum-about {
+    font-size: 10px;
+  }
+
+  .curriculum-cv,
+  .curriculum-link {
+    font-size: 10px;
+  }
+
+  .curriculum-section-title-one,
+  .curriculum-section-title-two {
+    font-size: 16.18px;
+    font-weight: 600;
+  }
+
+  .education-item-one h3 {
+    font-size: 16.18px;
+    font-weight: 500;
+  }
+
+  .education-item-two h3 {
+    font-size: 16.18px;
+    font-weight: 500;
+  }
+
+  .education-text-one,
+  .education-text-two {
+    font-size: 10px;
+    font-weight: 400;
+  }
+
+  .education-subtitle {
+    color: rgb(155, 155, 155);
+    font-size: 16.18px;
+    font-weight: 300;
+  }
+
+  .skills-category h3 {
+    color: rgb(155, 155, 155);
+    font-size: 16.18px;
+    font-weight: 300;
+  }
+
+  .skills-list li {
+    font-size: 10px;
+    font-weight: 400;
+  }
+}
