@@ -261,6 +261,91 @@ body:has(.contact-form:hover) .background-video {
     animation-delay: 1s;
   }
 }
+/* MeditActive */
+@media (prefers-reduced-motion: no-preference) {
+  body.page-meditactive .meditactive-hero h1,
+  body.page-meditactive .meditactive-title-text,
+  body.page-meditactive .meditactive-sub-title,
+  body.page-meditactive .meditactive-text,
+  body.page-meditactive .meditactive-role,
+  body.page-meditactive .meditactive-tools,
+  body.page-meditactive .meditactive-role-text,
+  body.page-meditactive .meditactive-tools-text,
+  body.page-meditactive .meditactive-link,
+  body.page-meditactive .meditactive-hero-image,
+  body.page-meditactive .meditactive-index,
+  body.page-meditactive .meditactive-introduction {
+    animation: fade-in 1s ease-out 0.2s backwards;
+  }
+  body.page-meditactive .meditactive-title-text {
+    animation-delay: 0.3s;
+  }
+  body.page-meditactive .meditactive-sub-title {
+    animation-delay: 0.4s;
+  }
+  body.page-meditactive .meditactive-text {
+    animation-delay: 0.5s;
+  }
+  body.page-meditactive .meditactive-role,
+  body.page-meditactive .meditactive-tools {
+    animation-delay: 0.6s;
+  }
+  body.page-meditactive .meditactive-role-text,
+  body.page-meditactive .meditactive-tools-text {
+    animation-delay: 0.7s;
+  }
+  body.page-meditactive .meditactive-link {
+    animation-delay: 0.8s;
+  }
+  body.page-meditactive .meditactive-hero-image {
+    animation-delay: 0.9s;
+  }
+  body.page-meditactive .meditactive-index,
+  body.page-meditactive .meditactive-introduction {
+    animation-delay: 1s;
+  }
+}
+/* IncluDO */
+@media (prefers-reduced-motion: no-preference) {
+  body.page-includo .includo-hero h1,
+  body.page-includo .includo-title-text,
+  body.page-includo .includo-sub-title,
+  body.page-includo .includo-text,
+  body.page-includo .includo-role,
+  body.page-includo .includo-tools,
+  body.page-includo .includo-role-text,
+  body.page-includo .includo-tools-text,
+  body.page-includo .includo-link,
+  body.page-includo .includo-article {
+    animation: fade-in 1s ease-out 0.2s backwards;
+  }
+  body.page-includo .includo-hero h1 {
+    animation-delay: 0.3s;
+  }
+  body.page-includo .includo-title-text {
+    animation-delay: 0.4s;
+  }
+  body.page-includo .includo-sub-title {
+    animation-delay: 0.5s;
+  }
+  body.page-includo .includo-text {
+    animation-delay: 0.6s;
+  }
+  body.page-includo .includo-role,
+  body.page-includo .includo-tools {
+    animation-delay: 0.7s;
+  }
+  body.page-includo .includo-role-text,
+  body.page-includo .includo-tools-text {
+    animation-delay: 0.8s;
+  }
+  body.page-includo .includo-link {
+    animation-delay: 0.9s;
+  }
+  body.page-includo .includo-article {
+    animation-delay: 1s;
+  }
+}
 .navbar {
   --bs-navbar-color: rgb(155, 155, 155);
   --bs-navbar-hover-color: rgb(225, 225, 225);
@@ -1028,7 +1113,7 @@ body:has(.contact-page) {
   flex-direction: column;
   gap: 15px;
   padding: 20px;
-  background: #fff;
+  background: #ffffff;
   color: #000000;
   border-radius: 25px;
   box-shadow: 6px 6px 6px #474554;
@@ -1051,8 +1136,8 @@ body:has(.contact-page) {
   font-family: inherit;
   font-size: 14px;
   font-weight: 400;
-  color: #000;
-  caret-color: #000;
+  color: #000000;
+  caret-color: #000000;
   background: #E3E0F3;
   border: 2px solid transparent;
   border-radius: 24px;

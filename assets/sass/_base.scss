@@ -314,3 +314,112 @@ body:has(.contact-form:hover) .background-video {
     animation-delay: 1s;
   }
 }
+
+/* MeditActive */
+
+  @media (prefers-reduced-motion: no-preference) {
+    body.page-meditactive {
+    .meditactive-hero h1,
+    .meditactive-title-text,
+    .meditactive-sub-title,
+    .meditactive-text,
+    .meditactive-role,
+    .meditactive-tools,
+    .meditactive-role-text,
+    .meditactive-tools-text,
+    .meditactive-link,
+    .meditactive-hero-image,
+    .meditactive-index,
+    .meditactive-introduction {
+      animation: fade-in 1s ease-out 0.20s backwards;
+    }
+
+    .meditactive-title-text {
+      animation-delay: 0.30s;
+    }
+
+    .meditactive-sub-title {
+      animation-delay: 0.40s;
+    }
+
+    .meditactive-text {
+      animation-delay: 0.50s;
+    }
+
+    .meditactive-role,
+    .meditactive-tools {
+      animation-delay: 0.60s;
+    }
+
+    .meditactive-role-text,
+    .meditactive-tools-text {
+      animation-delay: 0.70s;
+    }
+
+    .meditactive-link {
+      animation-delay: 0.80s;
+    }
+
+    .meditactive-hero-image {
+      animation-delay: 0.90s;
+    }
+
+    .meditactive-index,
+    .meditactive-introduction {
+      animation-delay: 1s;
+    }
+  }
+}
+
+/* IncluDO */
+
+  @media (prefers-reduced-motion: no-preference) {
+    body.page-includo {
+    .includo-hero h1,
+    .includo-title-text,
+    .includo-sub-title,
+    .includo-text,
+    .includo-role,
+    .includo-tools,
+    .includo-role-text,
+    .includo-tools-text,
+    .includo-link,
+    .includo-article {
+      animation: fade-in 1s ease-out 0.20s backwards;
+    }
+
+    .includo-hero h1 {
+     animation-delay: 0.30s; 
+    }
+
+    .includo-title-text {
+      animation-delay: 0.40s;
+    }
+
+    .includo-sub-title {
+      animation-delay: 0.50s;
+    }
+
+    .includo-text {
+      animation-delay: 0.60s;
+    }
+
+    .includo-role,
+    .includo-tools {
+      animation-delay: 0.70s;
+    }
+
+    .includo-role-text,
+    .includo-tools-text {
+      animation-delay: 0.80s;
+    }
+
+    .includo-link {
+      animation-delay: 0.90s;
+    }
+
+    .includo-article {
+      animation-delay: 1s;
+    }
+  }
+}
