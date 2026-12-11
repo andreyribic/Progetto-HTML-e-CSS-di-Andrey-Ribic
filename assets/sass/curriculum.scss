@@ -131,7 +131,7 @@
   font-weight: 400;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 549px) {
    .curriculum-intro {
     display: flex;
     flex-direction: column;
@@ -251,7 +251,7 @@
   }
 }
 
-@media (min-width: 600px) and (max-width: 1023px) {
+@media (min-width: 550px) and (max-width: 1023px) {
   .curriculum-about h1,
   .curriculum-role {
     font-size: 20px;
