@@ -63,14 +63,11 @@ body:has(.product-design-project-two:hover) .background-image {
   z-index: 0;
   opacity: 0.4;
   pointer-events: none;
+  transition: opacity 0.4s ease;
 }
 
 .background-image[hidden] {
   display: none;
-}
-
-.background-image {
-  transition: opacity 0.4s ease;
 }
 
 .background-video--curriculum,

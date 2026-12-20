@@ -129,8 +129,10 @@
             } else {
               toggle.classList.remove('d-none');
               if (saved()) {
+                if (image) image.hidden = false;
                 pauseAll();
               } else {
+                if (image) image.hidden = true;
                 playAll();
               }
             }
