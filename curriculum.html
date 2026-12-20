@@ -29,27 +29,34 @@
     >
 
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="icon" type="image/png" href="assets/img/Logo-Andrey-Ribic-Cerchio.png">
-
-    <style>
-      .background-video {
-        opacity: 0.4;
-      }
-    </style>
+    <link rel="icon" type="image/png" href="assets/img/logo-andrey-ribic-cerchio.png">
   </head>
 
   <body>
-    <video class="background-video" autoplay muted loop playsinline>
-      <source src="assets/video/medusa 2.mp4" type="video/mp4">
+    <picture>
+      <source media="(min-width: 1033px)" srcset="assets/img/poster-curriculum.jpg">
+      <img class="background-image background-image--curriculum" src="assets/img/poster-curriculum-mobile.jpg"
+          alt="" aria-hidden="true" fetchpriority="high" width="1440" height="1024">
+    </picture>
+    <video class="background-video background-video--curriculum" muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture>
+      <source src="assets/video/medusa-2.mp4" type="video/mp4">
     </video>
 
     <header class="layout-container sticky-top">
       <nav class="navbar navbar-expand" aria-label="Main navigation">
         <a class="navbar-brand" href="index.html" aria-label="Andrey Ribic, home">
-          <img class="navbar-logo" src="assets/img/Logotipo-Andrey-Ribic-Trasparente.png">
+          <img class="navbar-logo" src="assets/img/logotipo-andrey-ribic-trasparente.png">
         </a>
 
         <div class="navbar-nav ms-auto">
+          <button class="nav-link" id="video-toggle" type="button" aria-label="Pause background video">
+            <svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M6 5h4v14H6zM14 5h4v14h-4z"/>
+            </svg>
+            <svg class="icon-play d-none" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
           <a class="nav-link" href="index.html">
             Home
           </a>
@@ -67,12 +74,89 @@
           </a>
         </div>
       </nav>
+
+      <script>
+        (() => {
+          const videos = document.querySelectorAll('.background-video');
+          const image = document.querySelector('.background-image');
+          const toggle = document.getElementById('video-toggle');
+          if (!videos.length || !toggle) return;
+
+          const pauseIcon = toggle.querySelector('.icon-pause');
+          const playIcon = toggle.querySelector('.icon-play');
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+          const KEY = 'background-video-paused';
+
+          const saved = () => {
+            try { return localStorage.getItem(KEY) === 'true'; } catch { return false; }
+          };
+          const save = (value) => {
+            try { localStorage.setItem(KEY, String(value)); } catch {}
+          };
+
+          const updateButton = () => {
+            const paused = videos[0].paused;
+            toggle.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+            pauseIcon.classList.toggle('d-none', paused);
+            playIcon.classList.toggle('d-none', !paused);
+          };
+
+          const playAll = () => {
+            videos.forEach((video) => video.play().catch(() => {}));
+          };
+
+          const pauseAll = () => {
+            videos.forEach((video) => video.pause());
+          };
+
+          videos.forEach((video) => {
+            video.addEventListener('playing', () => {
+              if (reduceMotion.matches) {
+                video.pause();
+                return;
+              }
+              if (image) image.hidden = true;
+              updateButton();
+            });
+            video.addEventListener('pause', updateButton);
+          });
+
+          const applyPreference = () => {
+            if (reduceMotion.matches) {
+              toggle.classList.add('d-none');
+              pauseAll();
+              if (image) image.hidden = false;
+            } else {
+              toggle.classList.remove('d-none');
+              if (saved()) {
+                pauseAll();
+              } else {
+                playAll();
+              }
+            }
+            updateButton();
+          };
+
+          toggle.addEventListener('click', () => {
+            if (videos[0].paused) {
+              save(false);
+              playAll();
+            } else {
+              save(true);
+              pauseAll();
+            }
+          });
+
+          reduceMotion.addEventListener('change', applyPreference);
+          applyPreference();
+        })();
+      </script>
     </header>
 
     <main class="layout-container">
       <section class="curriculum-intro" aria-labelledby="curriculum-title">
         <div class="curriculum-placeholder" aria-hidden="true">
-          <img class="curriculum-placeholder" src="assets/img/Foto Profilo Linkedin.png" alt="Foto Profilo">
+          <img class="curriculum-placeholder" src="assets/img/foto-profilo-linkedin.png" alt="Foto Profilo">
         </div>
 
         <div class="curriculum-about">

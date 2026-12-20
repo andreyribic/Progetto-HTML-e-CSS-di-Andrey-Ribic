@@ -25,12 +25,6 @@ body {
   transition: opacity 0.4s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .background-video {
-    display: none;
-  }
-}
-
 header,
 main,
 footer {
@@ -39,18 +33,56 @@ footer {
 }
 
 body:has(.first-hero-keyword:hover) .background-video,
-body:has(.second-hero-keyword:hover) .background-video {
+body:has(.first-hero-keyword:hover) .background-image,
+body:has(.second-hero-keyword:hover) .background-video,
+body:has(.second-hero-keyword:hover) .background-image {
   opacity: 0.02;
 }
 
 body:has(.medit-active:hover) .background-video,
+body:has(.medit-active:hover) .background-image,
 body:has(.includo:hover) .background-video,
+body:has(.includo:hover) .background-image,
 body:has(.product-design-project-one:hover) .background-video,
-body:has(.product-design-project-two:hover) .background-video {
+body:has(.product-design-project-one:hover) .background-image,
+body:has(.product-design-project-two:hover) .background-video,
+body:has(.product-design-project-two:hover) .background-image {
   opacity: 0.01;
 }
 
-body:has(.contact-form:hover) .background-video {
+.background-image {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.background-image[hidden] {
+  display: none;
+}
+
+.background-image {
+  transition: opacity 0.4s ease;
+}
+
+.background-video--curriculum,
+.background-image--curriculum {
+  opacity: 0.4;
+}
+
+.background-video--contact,
+.background-image--contact {
+  opacity: 0.3;
+  filter: grayscale(100%);
+}
+
+body:has(.contact-form:hover) .background-video--contact,
+body:has(.contact-form:hover) .background-image--contact {
   opacity: 0.1;
 }
 

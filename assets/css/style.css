@@ -26,11 +26,6 @@ body {
   transition: opacity 0.4s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .background-video {
-    display: none;
-  }
-}
 header,
 main,
 footer {
@@ -39,18 +34,58 @@ footer {
 }
 
 body:has(.first-hero-keyword:hover) .background-video,
-body:has(.second-hero-keyword:hover) .background-video {
+body:has(.first-hero-keyword:hover) .background-image,
+body:has(.second-hero-keyword:hover) .background-video,
+body:has(.second-hero-keyword:hover) .background-image {
   opacity: 0.02;
 }
 
 body:has(.medit-active:hover) .background-video,
+body:has(.medit-active:hover) .background-image,
 body:has(.includo:hover) .background-video,
+body:has(.includo:hover) .background-image,
 body:has(.product-design-project-one:hover) .background-video,
-body:has(.product-design-project-two:hover) .background-video {
+body:has(.product-design-project-one:hover) .background-image,
+body:has(.product-design-project-two:hover) .background-video,
+body:has(.product-design-project-two:hover) .background-image {
   opacity: 0.01;
 }
 
-body:has(.contact-form:hover) .background-video {
+.background-image {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+  z-index: 0;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.background-image[hidden] {
+  display: none;
+}
+
+.background-image {
+  transition: opacity 0.4s ease;
+}
+
+.background-video--curriculum,
+.background-image--curriculum {
+  opacity: 0.4;
+}
+
+.background-video--contact,
+.background-image--contact {
+  opacity: 0.3;
+  filter: grayscale(100%);
+}
+
+body:has(.contact-form:hover) .background-video--contact,
+body:has(.contact-form:hover) .background-image--contact {
   opacity: 0.1;
 }
 
@@ -376,6 +411,19 @@ header.sticky-top {
   outline: 2px solid #ffffff;
   outline-offset: 3px;
   box-shadow: none;
+}
+
+#video-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 0.1rem;
+}
+#video-toggle svg {
+  width: 1.618em;
+  height: 1.618em;
+  display: block;
 }
 
 @media (max-width: 725px) {
@@ -1665,16 +1713,16 @@ body.page-meditactive .footer-copyright {
   border-top: 1px solid currentColor;
   padding-top: 14px;
 }
-.meditactive-index-group h2 {
+.meditactive-index-group h3 {
   font-size: 18.662px;
   font-weight: 600;
   margin-bottom: 8px;
 }
-.meditactive-index-group h2 a {
+.meditactive-index-group h3 a {
   color: inherit;
   text-decoration: none;
 }
-.meditactive-index-group h2 a:hover {
+.meditactive-index-group h3 a:hover {
   text-decoration: underline;
 }
 
@@ -1714,7 +1762,7 @@ body.page-meditactive .footer-copyright {
   margin-bottom: 0px;
 }
 
-h3 {
+body.page-meditactive .meditactive-introduction-copy h3 {
   font-weight: bold;
   margin-bottom: 14px;
 }
@@ -1821,7 +1869,7 @@ h3 {
   .meditactive-index-title {
     font-size: 16.18px;
   }
-  .meditactive-index-group h2 {
+  .meditactive-index-group h3 {
     font-size: 13.33px;
   }
   .meditactive-text,
@@ -1914,7 +1962,7 @@ h3 {
   .meditactive-index-title {
     font-size: 16.18px;
   }
-  .meditactive-index-group h2 {
+  .meditactive-index-group h3 {
     font-size: 13.33px;
   }
   .meditactive-text,
@@ -2007,7 +2055,7 @@ h3 {
   .meditactive-index-title {
     font-size: 16.18px;
   }
-  .meditactive-index-group h2 {
+  .meditactive-index-group h3 {
     font-size: 13.33px;
   }
   .meditactive-text,
@@ -2100,7 +2148,7 @@ h3 {
   .meditactive-index-title {
     font-size: 16.18px;
   }
-  .meditactive-index-group h2 {
+  .meditactive-index-group h3 {
     font-size: 13.33px;
   }
   .meditactive-text,
@@ -2193,7 +2241,7 @@ h3 {
   .meditactive-index-title {
     font-size: 16.18px;
   }
-  .meditactive-index-group h2 {
+  .meditactive-index-group h3 {
     font-size: 13.33px;
   }
   .meditactive-text,
@@ -2283,7 +2331,7 @@ h3 {
   .meditactive-index-title {
     font-size: 16.18px;
   }
-  .meditactive-index-group h2 {
+  .meditactive-index-group h3 {
     font-size: 13.33px;
   }
   .meditactive-text,
@@ -2378,7 +2426,7 @@ h3 {
   .meditactive-index-title {
     font-size: 12.944px;
   }
-  .meditactive-index-group h2 {
+  .meditactive-index-group h3 {
     font-size: 10.664px;
   }
   .meditactive-text,
@@ -2495,7 +2543,7 @@ h3 {
   .meditactive-index-title {
     font-size: 12.944px;
   }
-  .meditactive-index-group h2 {
+  .meditactive-index-group h3 {
     font-size: 10.664px;
   }
   .meditactive-text,
@@ -2609,7 +2657,7 @@ h3 {
   .meditactive-index-title {
     font-size: 12.944px;
   }
-  .meditactive-index-group h2 {
+  .meditactive-index-group h3 {
     font-size: 10.664px;
   }
   .meditactive-text,
@@ -2723,7 +2771,7 @@ h3 {
   .meditactive-index-title {
     font-size: 12.944px;
   }
-  .meditactive-index-group h2 {
+  .meditactive-index-group h3 {
     font-size: 10.664px;
   }
   .meditactive-text,
@@ -2835,7 +2883,7 @@ h3 {
   .meditactive-index-title {
     font-size: 12.944px;
   }
-  .meditactive-index-group h2 {
+  .meditactive-index-group h3 {
     font-size: 10.664px;
   }
   .meditactive-text,
@@ -2947,7 +2995,7 @@ h3 {
   .meditactive-index-title {
     font-size: 12.944px;
   }
-  .meditactive-index-group h2 {
+  .meditactive-index-group h3 {
     font-size: 10.664px;
   }
   .meditactive-text,
@@ -3055,7 +3103,7 @@ h3 {
   .meditactive-index-title {
     font-size: 12.944px;
   }
-  .meditactive-index-group h2 {
+  .meditactive-index-group h3 {
     font-size: 10.664px;
   }
   .meditactive-text,

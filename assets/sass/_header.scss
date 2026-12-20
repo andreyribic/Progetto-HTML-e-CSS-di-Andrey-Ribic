@@ -32,6 +32,20 @@ header.sticky-top {
   box-shadow: none;
 }
 
+#video-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 0.1rem;
+
+  svg {
+    width: 1.618em;
+    height: 1.618em;
+    display: block;
+  }
+}
+
 @media (max-width: 725px) {
   .navbar-nav {
     --bs-nav-link-font-size: 10px;
