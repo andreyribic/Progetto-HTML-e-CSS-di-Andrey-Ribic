@@ -112,9 +112,7 @@ body:has(.contact-form:hover) .background-image--contact {
   /* homepage */
 }
 @media (prefers-reduced-motion: no-preference) and (prefers-reduced-motion: no-preference) {
-  .hero-text-one,
-  .hero-text-two,
-  .hero-text-three,
+  .hero-text,
   .first-hero-keyword,
   .second-hero-keyword,
   .hero-details,
@@ -131,19 +129,19 @@ body:has(.contact-form:hover) .background-image--contact {
   header {
     animation-delay: 0.2s;
   }
-  .hero-text-one {
+  .hero h1 > .hero-text:nth-child(1) {
     animation-delay: 0.3s;
   }
   .first-hero-keyword {
     animation-delay: 0.4s;
   }
-  .hero-text-two {
+  .hero h1 > .hero-text:nth-child(3) {
     animation-delay: 0.4s;
   }
   .second-hero-keyword {
     animation-delay: 0.5s;
   }
-  .hero-text-three {
+  .hero h1 > .hero-text:nth-child(5) {
     animation-delay: 0.5s;
   }
   .hero-details {
@@ -188,13 +186,12 @@ body:has(.contact-form:hover) .background-image--contact {
   .about-me-text,
   .curriculum-cv,
   .curriculum-link,
-  .curriculum-section-title-one,
-  .education-item-one-title,
+  .curriculum-education,
+  .curriculum-skills,
+  .curriculum-section-title,
+  .education-item,
   .education-subtitle,
-  .education-text-one,
-  .education-item-two-title,
-  .education-text-two,
-  .curriculum-section-title-two,
+  .education-text,
   .skills-category-title,
   .skills-list-text,
   footer {
@@ -225,25 +222,25 @@ body:has(.contact-form:hover) .background-image--contact {
   .curriculum-link {
     animation-delay: 0.45s;
   }
-  .curriculum-section-title-one {
+  .curriculum-education .curriculum-section-title {
     animation-delay: 0.55s;
   }
-  .education-item-one-title {
+  .education-item:first-child .education-item-title {
     animation-delay: 0.6s;
   }
   .education-subtitle {
     animation-delay: 0.65s;
   }
-  .education-text-one {
+  .education-item:first-child .education-text {
     animation-delay: 0.7s;
   }
-  .education-item-two-title {
+  .education-item:last-child .education-item-title {
     animation-delay: 0.75s;
   }
-  .education-text-two {
+  .education-item:last-child .education-text {
     animation-delay: 0.8s;
   }
-  .curriculum-section-title-two {
+  .curriculum-skills .curriculum-section-title {
     animation-delay: 0.85s;
   }
   .skills-category-title {
@@ -261,8 +258,6 @@ body:has(.contact-form:hover) .background-image--contact {
   .contact-title,
   .contact-subtitle,
   .contact-text,
-  .contact-text-two,
-  .contact-text-three,
   .contact-form,
   footer {
     opacity: 0;
@@ -277,13 +272,13 @@ body:has(.contact-form:hover) .background-image--contact {
   .contact-subtitle {
     animation-delay: 0.4s;
   }
-  .contact-text {
+  .contact-text:nth-child(3) {
     animation-delay: 0.5s;
   }
-  .contact-text-two {
+  .contact-text:nth-child(4) {
     animation-delay: 0.6s;
   }
-  .contact-text-three {
+  .contact-text:nth-child(5) {
     animation-delay: 0.7s;
   }
   .contact-form {
@@ -694,9 +689,7 @@ footer.layout-container {
   font-weight: 400;
 }
 
-.hero-text-one,
-.hero-text-two,
-.hero-text-three,
+.hero-text,
 .first-hero-keyword,
 .second-hero-keyword {
   transition: color 0.3s ease;
@@ -712,15 +705,7 @@ footer.layout-container {
   cursor: pointer;
 }
 
-.hero h1:has(.first-hero-keyword:hover) .hero-text-one {
-  color: rgb(155, 155, 155);
-}
-
-.hero h1:has(.first-hero-keyword:hover) .hero-text-two {
-  color: rgb(155, 155, 155);
-}
-
-.hero h1:has(.first-hero-keyword:hover) .hero-text-three {
+.hero h1:has(.first-hero-keyword:hover) .hero-text {
   color: rgb(155, 155, 155);
 }
 
@@ -728,15 +713,7 @@ footer.layout-container {
   color: rgb(155, 155, 155);
 }
 
-.hero h1:has(.second-hero-keyword:hover) .hero-text-one {
-  color: rgb(155, 155, 155);
-}
-
-.hero h1:has(.second-hero-keyword:hover) .hero-text-two {
-  color: rgb(155, 155, 155);
-}
-
-.hero h1:has(.second-hero-keyword:hover) .hero-text-three {
+.hero h1:has(.second-hero-keyword:hover) .hero-text {
   color: rgb(155, 155, 155);
 }
 
@@ -868,8 +845,7 @@ footer.layout-container {
        column-gap: clamp(32px, 6vw, 80px);
 }
 
-.curriculum-section-title-one,
-.curriculum-section-title-two {
+.curriculum-section-title {
   margin: 0;
   font-size: 22.652px;
   font-weight: 600;
@@ -879,24 +855,17 @@ footer.layout-container {
   min-width: 0;
 }
 
-.education-item-one {
-  margin-bottom: clamp(40px, 6vw, 80px);
+.education-item + .education-item {
+  margin-top: clamp(40px, 6vw, 80px);
 }
 
-.education-item-one h3,
-.education-item-two h3,
-.education-item p {
+.education-item h3 {
+  font-size: 22.652px;
+  font-weight: 500;
   margin: 0;
 }
 
-.education-item-one h3,
-.education-item-two h3 {
-  font-size: 22.652px;
-  font-weight: 500;
-}
-
-.education-text-one,
-.education-item-two {
+.education-text {
   font-size: 14px;
   font-weight: 400;
 }
@@ -907,7 +876,7 @@ footer.layout-container {
   font-weight: 300;
 }
 
-.education-text-two {
+.education-item:last-child .education-text {
   margin-bottom: 0;
 }
 
@@ -988,25 +957,18 @@ footer.layout-container {
   .curriculum-link {
     font-size: inherit;
   }
-  .curriculum-section-title-one,
-  .curriculum-section-title-two {
+  .curriculum-section-title {
     align-self: flex-start;
     margin: 0 0 28px;
     font-size: 12.944px;
     font-weight: 600;
   }
-  .education-item-one h3 {
+  .education-item h3 {
     font-size: 10.664px;
     font-weight: 500;
     margin-bottom: 4px;
   }
-  .education-item-two h3 {
-    font-size: 10.664px;
-    font-weight: 500;
-    margin-bottom: 4px;
-  }
-  .education-text-one,
-  .education-text-two {
+  .education-text {
     font-size: 8px;
     font-weight: 400;
   }
@@ -1059,21 +1021,15 @@ footer.layout-container {
   .curriculum-link {
     font-size: 10px;
   }
-  .curriculum-section-title-one,
-  .curriculum-section-title-two {
+  .curriculum-section-title {
     font-size: 16.18px;
     font-weight: 600;
   }
-  .education-item-one h3 {
+  .education-item h3 {
     font-size: 16.18px;
     font-weight: 500;
   }
-  .education-item-two h3 {
-    font-size: 16.18px;
-    font-weight: 500;
-  }
-  .education-text-one,
-  .education-text-two {
+  .education-text {
     font-size: 10px;
     font-weight: 400;
   }
@@ -1134,11 +1090,6 @@ body:has(.contact-page) {
 }
 
 .contact-text {
-  font-size: 14px;
-}
-
-.contact-text-two,
-.contact-text-three {
   font-size: 14px;
   margin-bottom: 16px;
 }
@@ -1286,10 +1237,6 @@ body:has(.contact-page) {
   }
   .contact-text {
     font-size: 14px;
-  }
-  .contact-text-two,
-  .contact-text-three {
-    font-size: 14px;
     margin-bottom: 16px;
   }
 }
@@ -1320,10 +1267,6 @@ body:has(.contact-page) {
     margin-bottom: 18px;
   }
   .contact-text {
-    font-size: 14px;
-  }
-  .contact-text-two,
-  .contact-text-three {
     font-size: 14px;
     margin-bottom: 16px;
   }
@@ -1364,10 +1307,6 @@ body:has(.contact-page) {
   }
   .contact-text {
     font-size: 14px;
-  }
-  .contact-text-two,
-  .contact-text-three {
-    font-size: 14px;
     margin-bottom: 16px;
   }
   .contact-form {
@@ -1406,10 +1345,6 @@ body:has(.contact-page) {
     margin-bottom: 18px;
   }
   .contact-text {
-    font-size: 14px;
-  }
-  .contact-text-two,
-  .contact-text-three {
     font-size: 14px;
     margin-bottom: 16px;
   }
@@ -1450,10 +1385,6 @@ body:has(.contact-page) {
   }
   .contact-text {
     font-size: 14px;
-  }
-  .contact-text-two,
-  .contact-text-three {
-    font-size: 14px;
     margin-bottom: 16px;
   }
   .contact-form {
@@ -1486,10 +1417,6 @@ body:has(.contact-page) {
     margin-bottom: 16px;
   }
   .contact-text {
-    font-size: 14px;
-  }
-  .contact-text-two,
-  .contact-text-three {
     font-size: 14px;
     margin-bottom: 12px;
   }

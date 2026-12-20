@@ -11,9 +11,7 @@
   font-weight: 400;
 }
 
-.hero-text-one,
-.hero-text-two,
-.hero-text-three,
+.hero-text,
 .first-hero-keyword,
 .second-hero-keyword {
   transition: color 0.3s ease;
@@ -29,15 +27,7 @@ color: rgb(165, 243, 252);
 cursor: pointer;
 }
 
-.hero h1:has(.first-hero-keyword:hover) .hero-text-one {
-color: rgb(155, 155, 155);
-}
-
-.hero h1:has(.first-hero-keyword:hover) .hero-text-two {
-color: rgb(155, 155, 155);
-}
-
-.hero h1:has(.first-hero-keyword:hover) .hero-text-three {
+.hero h1:has(.first-hero-keyword:hover) .hero-text {
 color: rgb(155, 155, 155);
 }
 
@@ -45,15 +35,7 @@ color: rgb(155, 155, 155);
 color: rgb(155, 155, 155);
 }
 
-.hero h1:has(.second-hero-keyword:hover) .hero-text-one {
-color: rgb(155, 155, 155);
-}
-
-.hero h1:has(.second-hero-keyword:hover) .hero-text-two {
-color: rgb(155, 155, 155);
-}
-
-.hero h1:has(.second-hero-keyword:hover) .hero-text-three {
+.hero h1:has(.second-hero-keyword:hover) .hero-text {
 color: rgb(155, 155, 155);
 }
 

@@ -114,9 +114,7 @@ body:has(.contact-form:hover) .background-image--contact {
 /* homepage */
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-text-one,
-  .hero-text-two,
-  .hero-text-three,
+  .hero-text,
   .first-hero-keyword,
   .second-hero-keyword,
   .hero-details,
@@ -135,7 +133,7 @@ body:has(.contact-form:hover) .background-image--contact {
     animation-delay: 0.20s;
   }
 
-  .hero-text-one {
+  .hero h1 > .hero-text:nth-child(1)  {
     animation-delay: 0.30s;
   }
   
@@ -143,7 +141,7 @@ body:has(.contact-form:hover) .background-image--contact {
     animation-delay: 0.40s;
   }
 
-  .hero-text-two {
+  .hero h1 > .hero-text:nth-child(3) {
     animation-delay: 0.40s;
   }
 
@@ -151,7 +149,7 @@ body:has(.contact-form:hover) .background-image--contact {
     animation-delay: 0.50s;
   }
 
-  .hero-text-three {
+  .hero h1 > .hero-text:nth-child(5) {
     animation-delay: 0.50s;
   }
 
@@ -210,13 +208,12 @@ body:has(.contact-form:hover) .background-image--contact {
     .about-me-text,
     .curriculum-cv,
     .curriculum-link,
-    .curriculum-section-title-one,
-    .education-item-one-title,
+    .curriculum-education,
+    .curriculum-skills,
+    .curriculum-section-title,
+    .education-item,
     .education-subtitle,
-    .education-text-one,
-    .education-item-two-title,
-    .education-text-two,
-    .curriculum-section-title-two,
+    .education-text,
     .skills-category-title,
     .skills-list-text,
     footer {
@@ -256,11 +253,11 @@ body:has(.contact-form:hover) .background-image--contact {
     animation-delay: 0.45s;
   }
 
-  .curriculum-section-title-one {
+  .curriculum-education .curriculum-section-title {
     animation-delay: 0.55s;
   }
 
-  .education-item-one-title{
+  .education-item:first-child .education-item-title {
     animation-delay: 0.60s;
   }
 
@@ -268,19 +265,19 @@ body:has(.contact-form:hover) .background-image--contact {
     animation-delay: 0.65s;
   }
 
-  .education-text-one {
+  .education-item:first-child .education-text {
     animation-delay: 0.70s;
   }
 
-  .education-item-two-title {
+  .education-item:last-child .education-item-title {
     animation-delay: 0.75s;
   }
 
-  .education-text-two {
+  .education-item:last-child .education-text {
     animation-delay: 0.80s;
   }
 
-  .curriculum-section-title-two {
+  .curriculum-skills .curriculum-section-title {
     animation-delay: 0.85s;
   }
 
@@ -303,8 +300,6 @@ body:has(.contact-form:hover) .background-image--contact {
     .contact-title,
     .contact-subtitle,
     .contact-text,
-    .contact-text-two,
-    .contact-text-three,
     .contact-form,
     footer {
       opacity: 0;
@@ -323,15 +318,15 @@ body:has(.contact-form:hover) .background-image--contact {
     animation-delay: 0.40s;
   }
 
-  .contact-text {
+  .contact-text:nth-child(3) {
     animation-delay: 0.50s;
   }
 
-  .contact-text-two {
+  .contact-text:nth-child(4) {
     animation-delay: 0.60s;
   }
 
-  .contact-text-three {
+  .contact-text:nth-child(5) {
     animation-delay: 0.70s;
   }
 
