@@ -356,9 +356,7 @@ body:has(.contact-form:hover) .background-image--contact {
     .meditactive-sub-title,
     .meditactive-text,
     .meditactive-role,
-    .meditactive-tools,
     .meditactive-role-text,
-    .meditactive-tools-text,
     .meditactive-link,
     .meditactive-hero-image,
     .meditactive-index,
@@ -378,13 +376,11 @@ body:has(.contact-form:hover) .background-image--contact {
       animation-delay: 0.50s;
     }
 
-    .meditactive-role,
-    .meditactive-tools {
+    .meditactive-role {
       animation-delay: 0.60s;
     }
 
-    .meditactive-role-text,
-    .meditactive-tools-text {
+    .meditactive-role-text {
       animation-delay: 0.70s;
     }
 
@@ -412,9 +408,7 @@ body:has(.contact-form:hover) .background-image--contact {
     .includo-sub-title,
     .includo-text,
     .includo-role,
-    .includo-tools,
     .includo-role-text,
-    .includo-tools-text,
     .includo-link,
     .includo-article {
       animation: fade-in 1s ease-out 0.20s backwards;
@@ -436,13 +430,11 @@ body:has(.contact-form:hover) .background-image--contact {
       animation-delay: 0.60s;
     }
 
-    .includo-role,
-    .includo-tools {
+    .includo-role {
       animation-delay: 0.70s;
     }
 
-    .includo-role-text,
-    .includo-tools-text {
+    .includo-role-text {
       animation-delay: 0.80s;
     }
 
